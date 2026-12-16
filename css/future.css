@@ -197,19 +197,6 @@ main,
 	}
 }
 
-.bg-grid {
-	position: fixed;
-	inset: 0;
-	z-index: 0;
-	pointer-events: none;
-	background-image:
-		linear-gradient(var(--grid) 1px, transparent 1px),
-		linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-	background-size: 72px 72px;
-	-webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 25%, transparent 75%);
-	mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 25%, transparent 75%);
-}
-
 .grain {
 	position: fixed;
 	inset: 0;
@@ -1882,9 +1869,7 @@ main,
 	min-height: 470px;
 	border-right: 1px solid var(--line);
 	background:
-		radial-gradient(70% 60% at 50% 50%, rgba(var(--c1-rgb), 0.05), transparent 70%),
-		linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
-		linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px;
+		radial-gradient(70% 60% at 50% 50%, rgba(var(--c1-rgb), 0.05), transparent 70%);
 }
 
 .sim__stage canvas {
