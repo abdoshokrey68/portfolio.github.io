@@ -86,135 +86,6 @@
 		return { toggle: () => toggle(innerWidth - 60, 40) };
 	}
 
-	/* ---------------- 3D space engine (gate + background) ---------------- */
-	function createSpace(canvas, opt) {
-		const ctx = canvas.getContext("2d");
-		const NEAR = 0.15;
-		const FAR = 5;
-		const S = { speed: opt.speed, boost: 0, ox: 0, oy: 0, tox: 0, toy: 0, running: false, raf: 0 };
-		let w = 0, h = 0, f = 0, pts = [];
-
-		const spawn = (p, z) => {
-			p.x = (Math.random() - 0.5) * 6;
-			p.y = (Math.random() - 0.5) * 4;
-			p.z = z === undefined ? NEAR + Math.random() * (FAR - NEAR) : z;
-			return p;
-		};
-		const resize = () => {
-			const dpr = Math.min(2, window.devicePixelRatio || 1);
-			w = canvas.clientWidth || innerWidth;
-			h = canvas.clientHeight || innerHeight;
-			canvas.width = w * dpr;
-			canvas.height = h * dpr;
-			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-			f = Math.max(w, h) * 0.32;
-			const n = opt.count(w, h);
-			if (pts.length > n) pts.length = n;
-			while (pts.length < n) pts.push(spawn({}));
-		};
-
-		const draw = () => {
-			const v = S.speed + S.boost;
-			S.boost *= 0.92;
-			S.ox += (S.tox - S.ox) * 0.05;
-			S.oy += (S.toy - S.oy) * 0.05;
-			const col = opt.colors();
-			ctx.clearRect(0, 0, w, h);
-			const near = [];
-			const streak = Math.abs(v) > 0.012;
-			ctx.lineCap = "round";
-			for (const p of pts) {
-				p.z -= v;
-				if (p.z < NEAR) spawn(p, FAR);
-				else if (p.z > FAR) spawn(p, NEAR + 0.02);
-				const sx = w / 2 + ((p.x - S.ox) / p.z) * f;
-				const sy = h / 2 + ((p.y - S.oy) / p.z) * f;
-				if (sx < -60 || sx > w + 60 || sy < -60 || sy > h + 60) continue;
-				const d = 1 - (p.z - NEAR) / (FAR - NEAR);
-				const a = (d * d * 0.85 + 0.06) * col.alpha;
-				if (streak) {
-					const pz = p.z + v * opt.streak;
-					const px = w / 2 + ((p.x - S.ox) / pz) * f;
-					const py = h / 2 + ((p.y - S.oy) / pz) * f;
-					ctx.strokeStyle = rgba(d > 0.6 ? col.hot : col.dot, a);
-					ctx.lineWidth = 0.4 + d * 1.8;
-					ctx.beginPath();
-					ctx.moveTo(px, py);
-					ctx.lineTo(sx, sy);
-					ctx.stroke();
-				} else {
-					ctx.fillStyle = rgba(col.dot, a);
-					ctx.beginPath();
-					ctx.arc(sx, sy, 0.3 + d * 1.7, 0, 6.283);
-					ctx.fill();
-				}
-				if (opt.links && d > 0.4) near.push(sx, sy, d);
-			}
-			if (opt.links) {
-				const L = 125;
-				ctx.lineWidth = 0.6;
-				for (let i = 0; i < near.length; i += 3) {
-					for (let j = i + 3; j < near.length; j += 3) {
-						const dx = near[i] - near[j];
-						const dy = near[i + 1] - near[j + 1];
-						const d2 = dx * dx + dy * dy;
-						if (d2 < L * L) {
-							const al = (1 - Math.sqrt(d2) / L) * Math.min(near[i + 2], near[j + 2]) * 0.4 * col.alpha;
-							ctx.strokeStyle = rgba(col.line, al);
-							ctx.beginPath();
-							ctx.moveTo(near[i], near[i + 1]);
-							ctx.lineTo(near[j], near[j + 1]);
-							ctx.stroke();
-						}
-					}
-				}
-			}
-		};
-
-		const loop = () => {
-			if (!S.running) return;
-			draw();
-			S.raf = requestAnimationFrame(loop);
-		};
-
-		resize();
-		let rt;
-		const onResize = () => {
-			clearTimeout(rt);
-			rt = setTimeout(() => {
-				resize();
-				if (!S.running) draw();
-			}, 120);
-		};
-		window.addEventListener("resize", onResize);
-
-		return {
-			S,
-			start() {
-				if (S.running) return;
-				S.running = true;
-				loop();
-			},
-			stop() {
-				S.running = false;
-				cancelAnimationFrame(S.raf);
-			},
-			destroy() {
-				this.stop();
-				window.removeEventListener("resize", onResize);
-			},
-			draw,
-			look(x, y) {
-				S.tox = x;
-				S.toy = y;
-			},
-			push(v) {
-				S.boost = clamp(S.boost + v, -0.09, 0.09);
-			},
-			velocity: () => S.speed + S.boost,
-		};
-	}
-
 	/* ---------------- Simulation gate ---------------- */
 	function gate() {
 		return new Promise((resolve) => {
@@ -229,17 +100,6 @@
 				return finish();
 			}
 			document.body.classList.add("is-locked");
-
-			const space = createSpace($("#gateSpace"), {
-				count: (w, h) => Math.round(clamp((w * h) / 2600, 260, 700)),
-				speed: 0.012,
-				streak: 9,
-				links: false,
-				colors: () => ({ dot: [200, 240, 255], hot: [110, 231, 255], line: [110, 231, 255], alpha: 1 }),
-			});
-			space.start();
-			const onMove = (e) => space.look((e.clientX / innerWidth - 0.5) * 1.4, (e.clientY / innerHeight - 0.5) * 0.9);
-			window.addEventListener("pointermove", onMove);
 
 			// Boot lines
 			const lines = [
@@ -286,7 +146,6 @@
 
 			const cleanup = () => {
 				clearInterval(clockT);
-				window.removeEventListener("pointermove", onMove);
 				document.removeEventListener("keydown", onKey);
 				document.body.classList.remove("is-locked");
 			};
@@ -296,10 +155,7 @@
 				g.classList.add("is-done");
 				cleanup();
 				finish();
-				setTimeout(() => {
-					space.destroy();
-					g.remove();
-				}, 900);
+				setTimeout(() => g.remove(), 900);
 				setTimeout(() => root.classList.remove("materialize"), 1700);
 			};
 
@@ -307,16 +163,8 @@
 				if (entering) return;
 				entering = true;
 				g.classList.add("is-warp");
-				const from = space.S.speed;
-				const ts = performance.now();
-				const ramp = (t) => {
-					const p = clamp((t - ts) / 1100, 0, 1);
-					space.S.speed = from + (0.32 - from) * p * p * p;
-					if (p < 1) requestAnimationFrame(ramp);
-				};
-				requestAnimationFrame(ramp);
-				setTimeout(() => g.classList.add("is-flash"), 850);
-				setTimeout(reveal, 1150);
+				setTimeout(() => g.classList.add("is-flash"), 550);
+				setTimeout(reveal, 800);
 			}
 
 			function skip() {
@@ -335,36 +183,6 @@
 			$("#gateBtn").addEventListener("click", enter);
 			$("#gateSkip").addEventListener("click", skip);
 		});
-	}
-
-	/* ---------------- Background space ---------------- */
-	function background() {
-		const c = $("#field");
-		if (!c || !c.getContext) return null;
-		const sp = createSpace(c, {
-			count: (w, h) => Math.round(clamp((w * h) / 10500, 60, 170)),
-			speed: 0.0032,
-			streak: 7,
-			links: true,
-			colors: () => ({ dot: T.particle, hot: T.c1, line: T.c1, alpha: T.light ? 0.75 : 1 }),
-		});
-		if (reduced) {
-			sp.draw();
-			bus.addEventListener("theme", () => sp.draw());
-			return sp;
-		}
-		let lastY = scrollY;
-		window.addEventListener("scroll", () => {
-			const dy = scrollY - lastY;
-			lastY = scrollY;
-			sp.push(dy * 0.00018);
-		}, { passive: true });
-		if (finePointer) {
-			window.addEventListener("pointermove", (e) => sp.look((e.clientX / innerWidth - 0.5) * 1.1, (e.clientY / innerHeight - 0.5) * 0.7), { passive: true });
-		}
-		document.addEventListener("visibilitychange", () => (document.hidden ? sp.stop() : sp.start()));
-		sp.start();
-		return sp;
 	}
 
 	/* ---------------- Reveal on scroll ---------------- */
@@ -631,7 +449,7 @@
 		["experiences", "Experience"], ["work", "Work"], ["education", "Education"], ["contact", "Contact"],
 	];
 
-	function scrollFx(space) {
+	function scrollFx() {
 		const nav = $("#nav");
 		const prog = $("#progress");
 		const totop = $("#totop");
@@ -676,12 +494,20 @@
 			hx.textContent = pad(e.clientX, 4);
 			hy.textContent = pad(e.clientY, 4);
 		}, { passive: true });
-		let frames = 0, last = performance.now();
+		let frames = 0, last = performance.now(), speed = 0, lastY = scrollY, lastYt = last;
+		window.addEventListener("scroll", () => {
+			const t = performance.now();
+			const v = Math.abs(scrollY - lastY) / Math.max(16, t - lastYt) * 1000;
+			speed = lerp(speed, v, 0.35);
+			lastY = scrollY;
+			lastYt = t;
+		}, { passive: true });
 		const fpsLoop = (t) => {
 			frames++;
 			if (t - last >= 500) {
+				if (t - lastYt > 150) speed *= 0.5;
 				fpsEl.textContent = Math.round((frames * 1000) / (t - last));
-				if (space) vel.textContent = (Math.abs(space.velocity()) * 100).toFixed(2) + "c";
+				vel.textContent = (Math.min(speed, 9999) / 1000).toFixed(2) + "c";
 				frames = 0;
 				last = t;
 			}
@@ -1805,10 +1631,9 @@
 
 		const themeCtl = theme();
 		marquees();
-		const space = background();
 		clock();
 		menu();
-		scrollFx(space);
+		scrollFx();
 		pointerFx();
 		counters();
 		terminal();
