@@ -3,1383 +3,1125 @@
 
 <head>
 	<meta charset="UTF-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>Abdallah Shokrey - Software Engineer</title>
 
 	<!-- SEO -->
 	<meta name="description"
-		content="Abdallah Shokrey - Software Engineer specializing in modern web technologies and innovative solutions" />
+		content="Abdallah Shokrey — backend-focused Software Engineer building scalable platforms with PHP, Laravel, Symfony, RabbitMQ and Redis." />
 	<meta name="keywords"
-		content="Software Engineer, Full Stack Developer, Web Developer, JavaScript, React, Node.js, Portfolio" />
+		content="Software Engineer, Backend Developer, Laravel, Symfony, PHP, RabbitMQ, Redis, Full Stack Developer, Portfolio" />
 	<meta property="og:title" content="Abdallah Shokrey - Software Engineer Portfolio" />
 	<meta property="og:type" content="profile" />
-	<meta property="og:image" content="./images/328846155_507202214881574_3942122195554899770_n.png" />
+	<meta property="og:image" content="./images/portrait.jpg" />
 	<meta property="og:url" content="https://abdoshokrey68.github.io/portfolio.github.io" />
-	<meta property="og:description" content="Software Engineer with expertise in modern web technologies" />
+	<meta property="og:description" content="Backend-focused Software Engineer with 4+ years shipping production platforms." />
+	<meta name="theme-color" content="#05060a" />
 
 	<!-- Favicon -->
-	<link rel="icon" href="./images/328846155_507202214881574_3942122195554899770_n.png" />
-	<link rel="apple-touch-icon" href="./images/328846155_507202214881574_3942122195554899770_n.png" />
+	<link rel="icon" href="./images/portrait.jpg" />
+	<link rel="apple-touch-icon" href="./images/portrait.jpg" />
 
-	<!-- Font Awesome -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-	<!-- Bootstrap 5.3 -->
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-	<!-- Google Fonts -->
+	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
 		rel="stylesheet" />
 
-	<!-- Swiper -->
-	<link rel="stylesheet" href="./css/swiper-bundle.min.css" />
-
-	<!-- AOS Animation -->
-	<link rel="stylesheet" href="./css/aos.css" />
+	<!-- Icons -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
 	<!-- Main Style -->
-	<link rel="stylesheet" href="css/style.css" />
+	<link rel="stylesheet" href="./css/future.css" />
 
-	<!-- Theme Color -->
-	<meta name="theme-color" content="#ffffff" />
+	<script>
+		document.documentElement.classList.add('js');
+		try { if (sessionStorage.getItem('as-booted')) document.documentElement.classList.add('booted'); } catch (e) { }
+	</script>
 </head>
 
 <body>
-	<div class="row">
-		<div class="theme_scale_container">
+	<!-- Boot sequence (first visit per session) -->
+	<div class="boot" id="boot" aria-hidden="true">
+		<div class="boot__inner">
+			<div class="boot__lines mono" id="bootLines"></div>
+			<div class="boot__bar"><span id="bootBar"></span></div>
+			<div class="boot__meta mono"><span>AS—OS · v40.0</span><span id="bootPct">000%</span></div>
 		</div>
-		<div class="change__mode_container">
-			<i class="fa-solid fa-sun text-warning"></i>
-		</div>
-		<navbar data-aos="fade-right" data-aos-duration="1500" class="col-lg-3 col-md-4 col-sm-6 lef-navbar d-lg-block">
-			<div class="navbar_button_close mr-5">
-				<button class="btn">
-					<i class="fas fa-xmark fa-2x toggle_light"></i>
-				</button>
-			</div>
+	</div>
 
-			<div class="navbar_image_header d-flex">
-				<img id="auther_navbar_image_header" src="./images/328846155_507202214881574_3942122195554899770_n.png"
-					alt="Auther" class="img-circle m-auto w-75 mt-5">
-			</div>
-			<div class="navbar_auther_info ">
-				<div class="auther_info_s">
-					<h4 class="text-center arvo_font_family">
+	<!-- Ambient layers -->
+	<canvas class="field" id="field" aria-hidden="true"></canvas>
+	<div class="bg-aurora" aria-hidden="true"></div>
+	<div class="bg-grid" aria-hidden="true"></div>
+	<div class="grain" aria-hidden="true"></div>
+	<div class="spot" id="spot" aria-hidden="true"></div>
+	<div class="progress" id="progress" aria-hidden="true"></div>
 
-						<strong>
-							Abdallah Shokrey
-						</strong>
-						<!-- <strong id="typing-name" class="typing-text">
-							<span class="typing-content"></span><span class="typing-cursor">|</span>
-						</strong> -->
-					</h4>
-					<h5 class="text-center text-secondary">
-						Software Engineer
-					</h5>
-				</div>
-				<div class="auther social_links">
-					<div class="p-3 social_links__container">
-						<div class="p-1 single_social_link">
-							<a href="https://wa.me/201129899520" target="_blank">
-								<img src="./images/socials/whatsapp.807cf0d84060a9ee2059.png" alt="whatsapp"
-									class="w-100">
-							</a>
-						</div>
-						<div class="p-1 single_social_link">
-							<a href="https://www.facebook.com/BooDY.01149743903" target="_blank">
-								<img src="./images/socials/124010.png" alt="Facebook" class="w-100">
-							</a>
-						</div>
-						<div class="p-1 single_social_link">
-							<a href="https://github.com/abdoshokrey68" target="_blank">
-								<img src="./images/socials/github.ae338bb9946ededd8a421.png" alt="Github" class="w-100">
-							</a>
-						</div>
-						<div class="p-1 single_social_link">
-							<a href="https://www.linkedin.com/in/abdallah-shokrey/" target="_blank">
-								<img src="./images/socials/linkedin.8b89ce01929a419c5625.png" alt="Linked In"
-									class="w-100">
-							</a>
-						</div>
-						<div class="p-1 single_social_link">
-							<a href="mailto:abdoshokrey68@gmail.com" target="_blank">
-								<img src="./images/socials/gmail.08faf50832c29185ae0e.png" alt="Gmail" class="w-100">
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="navbar__page__links">
-				<ul>
-					<li>
-						<a class="navbar_link active" id="home_link" href="#home">
-							<i class="fas fa-home mr-2 ml-2"></i>
-							HOME
-						</a>
-					</li>
-					<li>
-						<a class="navbar_link" id="about_link" href="#about">
-							<i class="fas fa-circle-info mr-2 ml-2"></i>
-							ABOUT
-						</a>
-					</li>
-					<li>
-						<a class="navbar_link" id="services_link" href="#services">
-							<i class="fa-solid fa-hands-holding mr-2 ml-2"></i>
-							SERVICES
-						</a>
-					</li>
-					<li>
-						<a class="navbar_link" id="skills_link" href="#skills">
-							<i class="fa-solid fa-cogs mr-2 ml-2"></i>
-							SKILLS
-						</a>
-					</li>
-					<li>
-						<a class="navbar_link" id="education_link" href="#education">
-							<i class="fa-solid fa-user-graduate mr-2 ml-2"></i>
-							EDUCATION
-						</a>
-					</li>
-					<li>
-						<a class="navbar_link" id="experiences_link" href="#experiences">
-							<i class="fa-solid fa-flask mr-2 ml-2"></i>
-							EXPERIENCES
-						</a>
-					</li>
-					<li>
-						<a class="navbar_link" id="work_link" href="#work">
-							<i class="fa-solid fa-briefcase mr-2 ml-2"></i>
-							WORK
-						</a>
-					</li>
-					<li>
-						<a class="navbar_link" id="contact_link" href="#contact">
-							<i class="fa-solid fa-address-book mr-2 ml-2"></i>
-							CONTACT
-						</a>
-					</li>
-					<li>
-						<a class="navbar_link" id="its_me_link" href="./its_me.html">
-							<i class="fa-solid fa-user mr-2 ml-2"></i>
-							MY DRAW
-						</a>
-					</li>
-				</ul>
-			</div>
-			<div class="copyright d-flex mt-3">
-				<p class="main_paragraph col-md-10 m-auto text-center courgette_font_family">
-					© Copyright ©<span class="this_year">
-					</span> All rights reserved for "Abdallah Shokrey"| Software Engineer located in "Egypt".
-				</p>
-			</div>
-		</navbar>
-		<div class="navbar_button_open">
-			<button class="btn toggle_light">
-				<i class="fas fa-list"></i>
+	<!-- Navigation -->
+	<header class="nav" id="nav">
+		<a class="nav__brand" href="#home" aria-label="Abdallah Shokrey — home">
+			<span class="nav__mark">AS</span>
+			<span class="nav__name">Abdallah&nbsp;Shokrey</span>
+		</a>
+		<nav class="nav__links" aria-label="Sections">
+			<a href="#about" data-nav="about">About</a>
+			<a href="#services" data-nav="services">Services</a>
+			<a href="#skills" data-nav="skills">Stack</a>
+			<a href="#experiences" data-nav="experiences">Experience</a>
+			<a href="#work" data-nav="work">Work</a>
+			<a href="#contact" data-nav="contact">Contact</a>
+		</nav>
+		<div class="nav__actions">
+			<button class="kbtn" type="button" data-open-palette aria-label="Open command palette">
+				<i class="fa-solid fa-magnifying-glass"></i>
+				<span class="kbtn__txt">Search</span>
+				<kbd>Ctrl K</kbd>
+			</button>
+			<a class="btn btn--primary btn--sm magnetic nav__hire" href="#contact">Hire me</a>
+			<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"
+				aria-controls="menu">
+				<span></span><span></span>
 			</button>
 		</div>
-		<!-- Start Content Section -->
-		<section class=" col-lg-9 col-sm-12 main__contact mb-4">
-			<!-- Header Section -->
-			<div id="home" class="header container main_content_containers">
-				<div class="row">
-					<div data-aos="fade-right" data-aos-duration="1500" class="col-md-6 header_data_section">
-						<div>
-							<h1 class="mt-3">
-								<span id="header__text__animation" class="header__text__animation ">I' m Software
-									Engineer ~!</span>
-								👋
-							</h1>
-							<p class="main_paragraph  mt-3">
-								<span class="typing-sentences">
-									<span class="typing-sentences-content"></span><span
-										class="typing-sentences-cursor">|</span>
-								</span>
-							</p>
-							<a href="./files/Abdallah Shokrey.pdf" target="_blank" id="cv_download" download
-								class="btn btn-outline-dark mt-3">
-								CV Download
-								<i class="fas fa-download"></i>
-							</a>
-						</div>
-					</div>
-					<div data-aos="fade-left" data-aos-duration="1500" class="col-md-6 header__image mt-5">
-						<lottie-player src="https://assets2.lottiefiles.com/packages/lf20_ctaacxzb.json"
-							background="transparent" speed="1" loop autoplay></lottie-player>
-					</div>
-				</div>
-			</div>
-			<!-- About Me Section -->
-			<div id="about" data-aos="fade-up" data-aos-duration="1000" data-aos-offset="300"
-				class="about_me main_content_containers mt-3 container">
-				<div class="uniqe_header_title">
-					<h2 class="small_section_title"> ABOUT ME </h2>
-					<h3 class="main_section_header"> WHO AM I? </h3>
-					<p class="main_paragraph container mt-5">
-						<strong class="toggle_light"> Hi I'm Abdallah Shokrey. </strong>
-						I am a backend-focused Software Engineer with 4+ years of experience building and scaling
-						web platforms with PHP, Laravel and Symfony. I work with event-driven systems using RabbitMQ
-						and Redis, RESTful API design, MySQL/PostgreSQL query optimization and Docker-based delivery.
-						I have shipped products in sports, real estate, e-commerce, solar energy, gold trading and CRM
-						domains, and I can work across the stack with React or Vue when needed.
+	</header>
+
+	<!-- Mobile menu -->
+	<div class="menu" id="menu" aria-hidden="true">
+		<a href="#about"><span>01</span>About</a>
+		<a href="#services"><span>02</span>Services</a>
+		<a href="#skills"><span>03</span>Stack</a>
+		<a href="#experiences"><span>04</span>Experience</a>
+		<a href="#work"><span>05</span>Work</a>
+		<a href="#education"><span>06</span>Education</a>
+		<a href="#contact"><span>07</span>Contact</a>
+		<div class="menu__foot mono">
+			<a href="./files/Abdallah Shokrey.pdf" download>Download CV ↓</a>
+			<a href="./its_me.html">My Draw →</a>
+		</div>
+	</div>
+
+	<main>
+		<!-- HERO -->
+		<section id="home" class="hero">
+			<div class="container hero__grid">
+				<div class="hero__copy">
+					<span class="status reveal"><i class="status__dot"></i>Available for new projects</span>
+
+					<h1 class="hero__name" aria-label="Abdallah Shokrey">
+						<span class="reveal" data-scramble aria-hidden="true">Abdallah</span>
+						<span class="hero__name--grad reveal" style="--d:.08s" data-scramble aria-hidden="true">Shokrey</span>
+					</h1>
+
+					<p class="hero__role mono reveal" style="--d:.16s">
+						<span class="hero__prompt">~/software-engineer $</span>
+						<span id="typed"></span><i class="caret" aria-hidden="true"></i>
 					</p>
-				</div>
-				<div class="about_me_skills mt-3">
-					<div class="row">
-						<div data-aos="zoom-in-down" data-aos-duration="1000" class="col-md-6 mt-2">
-							<div class="skills_container">
-								<h4 class="skills_icon">
-									<i class="fa-solid fa-server"></i>
-								</h4>
-								<h6 class="skills_name"> Backend &amp; APIs </h6>
-							</div>
-						</div>
-						<div data-aos="zoom-in-up" data-aos-duration="1000" class="col-md-6 mt-2">
-							<div class="skills_container">
-								<h4 class="skills_icon">
-									<i class="fa-solid fa-code"></i>
-								</h4>
-								<h6 class="skills_name"> Full Stack Web Development </h6>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div data-aos="zoom-in-up" data-aos-duration="1000" class="hire_me_section bg-warning p-5 mt-5">
-					<button class="btn btn-outline-dark float-end btn-lg hire_me_btn">
-						HIRE ME!
-					</button>
-					<h3 class="title"> I am happy to know you </h3>
-				</div>
-			</div>
-			<!-- WHAT I DO? Section -->
-			<div id="services" data-aos="fade-up" data-aos-duration="1000" data-aos-offset="300"
-				class="what_i_do main_content_containers mt-5 container">
-				<h2 class="small_section_title"> WHAT I DO? </h2>
-				<h3 class="main_section_header"> HERE ARE SOME OF MY EXPERIENCE </h3>
-				<div class="row experience_box mt-5">
-					<div class="mt-4 col-lg-4 col-md-6 col-sm-12 experiance__col__sel" data-aos="flip-left"
-						data-aos-easing="ease-out-cubic" data-aos-duration="1000" data-aos-offset="300">
-						<div class="ex_container">
-							<div class="experience_icon">
-								<div class="icon-container">
-									<i class="fa-solid fa-lightbulb"></i>
-								</div>
-							</div>
-							<div class="experience_info mt-5">
-								<h3 class="experience_title"> Innovative Ideas </h3>
-								<p class="experience_details main_paragraph">
-									That Will Make Your Website A Whole Lot Easier Than You
-									Think.
-								</p>
-							</div>
-						</div>
-					</div>
-					<div class="mt-4 col-lg-4 col-md-6 col-sm-12 experiance__col__sel" data-aos="flip-left"
-						data-aos-easing="ease-out-cubic" data-aos-duration="1000" data-aos-offset="300">
-						<div class="ex_container">
-							<div class="experience_icon">
-								<div class="icon-container">
-									<i class="fa-solid fa-paint-roller"></i>
-								</div>
-							</div>
-							<div class="experience_info mt-5">
-								<h3 class="experience_title"> Responsive Website </h3>
-								<p class="experience_details main_paragraph">
-									Design is about creating web pages that look good on all
-									devices, no matter what.
-								</p>
-							</div>
-						</div>
-					</div>
-					<div class="mt-4 col-lg-4 col-md-6 col-sm-12 experiance__col__sel" data-aos="flip-left"
-						data-aos-easing="ease-out-cubic" data-aos-duration="1000" data-aos-offset="300">
-						<div class="ex_container">
-							<div class="experience_icon">
-								<div class="icon-container">
-									<i class="fa-solid fa-gauge-high"></i>
-								</div>
-							</div>
-							<div class="experience_info mt-5">
-								<h3 class="experience_title"> High Performance </h3>
-								<p class="experience_details main_paragraph">
-									Websites built to be better, faster, and more efficient than
-									others websites.
-								</p>
-							</div>
-						</div>
-					</div>
-					<div class="mt-4 col-lg-12 col-md-6 col-sm-12 experiance__col__sel" data-aos="flip-left"
-						data-aos-easing="ease-out-cubic" data-aos-duration="1000" data-aos-offset="300">
-						<div class="ex_container">
-							<div class="experience_icon">
-								<div class="icon-container">
-									<i class="fa-solid fa-headset"></i>
-								</div>
-							</div>
-							<div class="experience_info mt-5">
-								<h3 class="experience_title"> Support 24/7 </h3>
-								<p class="experience_details main_paragraph">
-									provide high-quality Technical Support with personal
-									assistance for our customers
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<!-- MY SPECIALTY -->
-			<div id="skills" data-aos="fade-up" data-aos-duration="1000" data-aos-offset="300"
-				class="my_specialty main_content_containers mt-5 container">
-				<h2 class="small_section_title"> MY SPECIALTY </h2>
-				<h3 class="main_section_header"> MY SKILLS </h3>
-				<p class="main_paragraph mt-5 container">
-					My core stack is PHP 8 with Laravel and Symfony, backed by MySQL and PostgreSQL, RabbitMQ and
-					Redis, and delivered with Docker and CI/CD. The full toolbox is listed below.
-				</p>
-				<div class="my_special_experiances mt-5">
-					<div class="swiper mySwiper">
-						<div class="swiper-wrapper">
-							<!-- Backend Technologies -->
-							<div class="swiper-slide PHP" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/png-transparent-php-web-development-javascript-logo-c-others-blue-text-trademark.png"
-									alt="PHP">
-								<h5 class="mt-5 arvo_font_family">
-									PHP
-								</h5>
-							</div>
-							<div class="swiper-slide Laravel" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/985px-Laravel.svg.png" alt="Laravel">
-								<h5 class="mt-5 arvo_font_family">
-									Laravel
-								</h5>
-							</div>
-							<div class="swiper-slide MySql" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/MySQL-Logo.png" alt="MySql">
-								<h5 class="mt-5 arvo_font_family">
-									MySQL
-								</h5>
-							</div>
-							<div class="swiper-slide RabbitMQ" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/rabbitmq-logo-png-transparent.png" alt="RabbitMQ">
-								<h5 class="mt-5 arvo_font_family">
-									RabbitMQ
-								</h5>
-							</div>
-							<!-- DevOps & Tools -->
-							<div class="swiper-slide Docker" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/Docker-Logo-456462013.png" alt="Docker">
-								<h5 class="mt-5 arvo_font_family">
-									Docker
-								</h5>
-							</div>
-							<div class="swiper-slide Git" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/1024px-Git-logo.svg.png" alt="Git">
-								<h5 class="mt-5 arvo_font_family">
-									Git
-								</h5>
-							</div>
-							<div class="swiper-slide Github" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/main-qimg-729a22aba98d1235fdce4883accaf81e.webp"
-									alt="Github">
-								<h5 class="mt-5 arvo_font_family">
-									Github
-								</h5>
-							</div>
-							<div class="swiper-slide GulpJs" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/gulp-2x.png" alt="GulpJs">
-								<h5 class="mt-5 arvo_font_family">
-									Gulp Js
-								</h5>
-							</div>
-							<!-- Frontend Technologies -->
-							<div class="swiper-slide javascript" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/q4we894q156we94q.png" alt="Javascript">
-								<h5 class="mt-5 arvo_font_family">
-									Javascript
-								</h5>
-							</div>
-							<div class="swiper-slide Typescript" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/Typescript_logo_2020.svg.png" alt="Typescript">
-								<h5 class="mt-5 arvo_font_family">
-									Typescript
-								</h5>
-							</div>
-							<div class="swiper-slide VueJs" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/Vue.js_Logo_2.svg.png" alt="VueJs">
-								<h5 class="mt-5 arvo_font_family">
-									Vue Js
-								</h5>
-							</div>
-							<div class="swiper-slide ReactJs" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/163111q10818-logo-react-js.png" alt="ReactJs">
-								<h5 class="mt-5 arvo_font_family">
-									React Js
-								</h5>
-							</div>
-							<div class="swiper-slide MUI" data-aos="zoom-in-down" data-aos-duration="500"
-								data-aos-offset="200">
-								<img src="./images/experiance/logo.png" alt="MUI">
-								<h5 class="mt-5 arvo_font_family">
-									MUI
-								</h5>
-							</div>
-						</div>
 
-						<div class="swiper-pagination"></div>
+					<p class="hero__lead reveal" style="--d:.24s">
+						I design and ship scalable platforms with <strong>PHP, Laravel &amp; Symfony</strong> —
+						event-driven, fast, and engineered to last.
+					</p>
+
+					<div class="hero__cta reveal" style="--d:.32s">
+						<a href="#work" class="btn btn--primary magnetic">
+							View selected work
+							<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+								stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M5 12h14M13 6l6 6-6 6" />
+							</svg>
+						</a>
+						<a href="./files/Abdallah Shokrey.pdf" download class="btn btn--ghost magnetic">
+							<i class="fa-solid fa-file-arrow-down"></i> Download CV
+						</a>
 					</div>
 
+					<dl class="hero__hud reveal" style="--d:.4s">
+						<div>
+							<dt class="hud__k">Location</dt>
+							<dd class="hud__v">Cairo, Egypt</dd>
+						</div>
+						<div>
+							<dt class="hud__k">Local time</dt>
+							<dd class="hud__v mono" id="clock">--:--:--</dd>
+						</div>
+						<div>
+							<dt class="hud__k">Experience</dt>
+							<dd class="hud__v">4+ years</dd>
+						</div>
+					</dl>
 				</div>
-				<div class="tech_stack mt-5">
-					<div class="tech_stack__group">
-						<h6 class="tech_stack__title">Backend</h6>
-						<div class="tech_stack__items">
-							<span class="tech_chip">PHP 8</span>
-							<span class="tech_chip">Laravel</span>
-							<span class="tech_chip">Symfony</span>
-							<span class="tech_chip">Node.js</span>
-							<span class="tech_chip">Eloquent</span>
-							<span class="tech_chip">Doctrine</span>
-							<span class="tech_chip">Laravel Queues</span>
-						</div>
-					</div>
-					<div class="tech_stack__group">
-						<h6 class="tech_stack__title">Architecture</h6>
-						<div class="tech_stack__items">
-							<span class="tech_chip">Microservices</span>
-							<span class="tech_chip">Event-Driven Architecture</span>
-							<span class="tech_chip">Distributed Systems</span>
-							<span class="tech_chip">OOP</span>
-							<span class="tech_chip">SOLID</span>
-							<span class="tech_chip">Design Patterns</span>
-						</div>
-					</div>
-					<div class="tech_stack__group">
-						<h6 class="tech_stack__title">Messaging &amp; Caching</h6>
-						<div class="tech_stack__items">
-							<span class="tech_chip">RabbitMQ</span>
-							<span class="tech_chip">Redis</span>
-						</div>
-					</div>
-					<div class="tech_stack__group">
-						<h6 class="tech_stack__title">APIs</h6>
-						<div class="tech_stack__items">
-							<span class="tech_chip">RESTful APIs</span>
-							<span class="tech_chip">GraphQL</span>
-							<span class="tech_chip">WebSockets</span>
-						</div>
-					</div>
-					<div class="tech_stack__group">
-						<h6 class="tech_stack__title">Databases</h6>
-						<div class="tech_stack__items">
-							<span class="tech_chip">MySQL</span>
-							<span class="tech_chip">PostgreSQL</span>
-							<span class="tech_chip">Query Optimization</span>
-							<span class="tech_chip">Indexing</span>
-						</div>
-					</div>
-					<div class="tech_stack__group">
-						<h6 class="tech_stack__title">Testing</h6>
-						<div class="tech_stack__items">
-							<span class="tech_chip">PHPUnit</span>
-							<span class="tech_chip">Pest</span>
-						</div>
-					</div>
-					<div class="tech_stack__group">
-						<h6 class="tech_stack__title">DevOps &amp; Cloud</h6>
-						<div class="tech_stack__items">
-							<span class="tech_chip">Docker</span>
-							<span class="tech_chip">Docker Compose</span>
-							<span class="tech_chip">CI/CD</span>
-							<span class="tech_chip">NGINX</span>
-							<span class="tech_chip">Linux</span>
-							<span class="tech_chip">AWS (EC2, S3, RDS)</span>
-							<span class="tech_chip">Git</span>
-						</div>
-					</div>
-					<div class="tech_stack__group">
-						<h6 class="tech_stack__title">Frontend</h6>
-						<div class="tech_stack__items">
-							<span class="tech_chip">React.js</span>
-							<span class="tech_chip">Vue.js</span>
-							<span class="tech_chip">JavaScript (ES6+)</span>
-							<span class="tech_chip">TypeScript</span>
-						</div>
-					</div>
-				</div>
-			</div>
-			<!-- EDUCATION -->
-			<div id="education" data-aos="fade-up" data-aos-duration="1000" data-aos-offset="300"
-				class="education main_content_containers mt-5 container">
-				<h2 class="small_section_title"> EDUCATION </h2>
-				<h3 class="main_section_header"> EDUCATION AND CERTIFICATIONS</h3>
-				<div class="my_education_section_dropdown">
-					<div id="slide_drop_down_s" class="slide_drop_down_s mt-4" data-aos="fade-right"
-						data-aos-duration="1000" data-aos-offset="300">
-						<div id="card_title" class="card_title text-light">
-							<i class="fas fa-plus float-end"></i>
-							<h5>
-								Information Technology Institute (ITI)
-							</h5>
-						</div>
-						<div class="card_drop_down_section">
-							<p> Aug 2021 - Apr 2022 / Software Engineering Diploma (Back-End Development), ITI </p>
-						</div>
-					</div>
-					<div id="slide_drop_down_s" class="slide_drop_down_s mt-4" data-aos="fade-right"
-						data-aos-duration="1000" data-aos-offset="300">
-						<div id="card_title" class="card_title text-light">
-							<i class="fas fa-plus float-end"></i>
-							<h5>
-								Bachelor's degree in Law
-							</h5>
-						</div>
-						<div class="card_drop_down_section">
-							<p>2017-2021 / Studying Law at the Faculty of Law, Aswan University | Good overall
-								rating is
-								high
-							</p>
-						</div>
-					</div>
-					<div id="slide_drop_down_s" class="slide_drop_down_s mt-4" data-aos="fade-right"
-						data-aos-duration="1000" data-aos-offset="300">
-						<div id="card_title" class="card_title text-light">
-							<i class="fas fa-plus float-end"></i>
-							<h5>
-								Certificate of Appreciation - Sportyano
-							</h5>
-						</div>
-						<div class="card_drop_down_section">
-							<p> Awarded for performance improvements and the production launch of the Sportyano
-								platform. </p>
-						</div>
-					</div>
-					<!-- <div id="slide_drop_down_s" class="slide_drop_down_s mt-4" data-aos="fade-left"
-						data-aos-duration="1000" data-aos-offset="300">
-						<div id="card_title" class="card_title text-light">
-							<i class="fas fa-plus float-end"></i>
-							<h5>
-								One Million Arab Coders Initiative
-							</h5>
-						</div>
-						<div class="card_drop_down_section">
-							<p>
-								The One Million Arab Coders program is part of the Mohammed bin Rashid Global
-								Initiatives
-								(MBRGI), the charitable foundation dedicated to spreading education and knowledge
-								across
-								the Arab world.
-							</p>
-						</div>
-					</div> -->
-				</div>
-			</div>
-			<!-- EXPERIENCE -->
-			<div id="experiences" data-aos="fade-up" data-aos-duration="1000" data-aos-offset="300"
-				class="experience main_content_containers mt-5 container">
-				<h2 class="small_section_title"> EXPERIENCE </h2>
-				<h3 class="main_section_header"> WORK EXPERIENCE </h3>
-				<div class="my_experiance_section mt-5">
-					<div class="row mt-5" data-aos="zoom-in" data-aos-duration="1000" data-aos-offset="300">
-						<div class="col-md-1 mt-5 d-flex">
-							<i class="fas fa-pen"></i>
-						</div>
-						<div class="col-md-11 mt-5">
-							<div class="h4">
-								<strong>The First Agency</strong> <span class="text-secondary" style="font-size: 1rem;">| Full Stack Developer
-									| 07/2025 – Present</span>
-							</div>
-							<p class="main_paragraph mb-2">Software house delivering scalable digital solutions across multiple industries.</p>
-							<ul class="main_paragraph">
-								<li>Built and maintained ~12 production systems for clients using Laravel and MySQL, including gold-trading platforms (Hi-Gold), CRM systems and a product-rental platform.</li>
-								<li>Rescued slow pages that were hitting request timeouts, bringing them under 3 seconds through query tuning, indexing and API restructuring.</li>
-								<li>Raised code quality across full-stack projects by applying clean-code standards, SOLID principles and structured refactoring.</li>
-								<li>Improved internal development workflows to reduce delivery time and operational mistakes.</li>
-							</ul>
-						</div>
-					</div>
-					<div class="row mt-5" data-aos="zoom-in" data-aos-duration="1000" data-aos-offset="300">
-						<div class="col-md-1 mt-5 d-flex">
-							<i class="fas fa-pen"></i>
-						</div>
-						<div class="col-md-11 mt-5">
-							<div class="h4">
-								<strong>Sportyano</strong> <span class="text-secondary" style="font-size: 1rem;">| Back-End Developer
-									| 10/2024 – 07/2025</span>
-							</div>
-							<p class="main_paragraph mb-2">Sports-tech platform connecting athletes, clubs and fans.</p>
-							<ul class="main_paragraph">
-								<li>Built and optimized the backend of a sports platform with ~15,000 users, covering bookings, events and athlete engagement.</li>
-								<li>Delivered performance-driven features and improved application performance ahead of the production launch — recognized with a Certificate of Appreciation.</li>
-							</ul>
-						</div>
-					</div>
-					<div class="row mt-5" data-aos="zoom-in" data-aos-duration="1000" data-aos-offset="300">
-						<div class="col-md-1 mt-5 d-flex">
-							<i class="fas fa-pen"></i>
-						</div>
-						<div class="col-md-11 mt-5">
-							<div class="h4">
-								<strong>On Call</strong> <span class="text-secondary" style="font-size: 1rem;">| Full Stack Developer
-									| 05/2024 – 10/2024</span>
-							</div>
-							<p class="main_paragraph mb-2">Web applications for internal process automation and client platforms.</p>
-							<ul class="main_paragraph">
-								<li>Built and maintained web applications, including gym-management systems and a multi-vendor POS platform, using Laravel and MySQL.</li>
-								<li>Streamlined internal processes, increasing team efficiency and productivity.</li>
-							</ul>
-						</div>
-					</div>
-					<div class="row mt-5" data-aos="zoom-in" data-aos-duration="1000" data-aos-offset="300">
-						<div class="col-md-1 mt-5 d-flex">
-							<i class="fas fa-pen"></i>
-						</div>
-						<div class="col-md-11 mt-5">
-							<div class="h4">
-								<strong>Elevate</strong> <span class="text-secondary" style="font-size: 1rem;">| Full Stack Developer
-									| 07/2022 – 04/2024</span>
-							</div>
-							<p class="main_paragraph mb-2">Solar panel maintenance, installation and financing provider.</p>
-							<ul class="main_paragraph">
-								<li>Designed and developed scalable web applications supporting Elevate’s solar maintenance, installation and financing services, including Boxbyld, a solar panel installation platform.</li>
-								<li>Improved user engagement on the company’s customer-facing platforms.</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</div>
-			<!-- MY WORK -->
-			<div id="work" data-aos="fade-up" data-aos-duration="1000" data-aos-offset="300"
-				class="my_work main_content_containers mt-5 container">
-				<h2 class="small_section_title"> MY WORK
-				</h2>
-				<h3 class="main_section_header"> RECENT WORK </h3>
-				<div class="my__work__ex_section mt-5">
-					<div class="row">
-						<!-- Bishyaka -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/bishyaka.jpg" alt="Bishyaka" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Bishyaka</h4>
-										<span class="project_card__tag">Web · Mobile</span>
-									</div>
-									<p class="project_card__desc">Online fashion platform for clothing, beauty and styling products, with a full e-commerce experience on web and mobile.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://bishyaka.com/" target="_blank" rel="noopener" title="Visit Bishyaka">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-										<a class="project_link" href="https://play.google.com/store/apps/details?id=com.bishyaka.consumer.work" target="_blank" rel="noopener" title="Bishyaka on Google Play">
-											<i class="fa-brands fa-google-play"></i> Google Play
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Sportyano -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/sportyano.jpg" alt="Sportyano" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Sportyano</h4>
-										<span class="project_card__tag">Web · Mobile</span>
-									</div>
-									<p class="project_card__desc">Sports digital platform for booking courts and joining activities and academies, with a catalog of talents, academies and playgrounds.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://sportyano.com/" target="_blank" rel="noopener" title="Visit Sportyano">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-										<a class="project_link" href="https://play.google.com/store/apps/details?id=com.sportyano.app" target="_blank" rel="noopener" title="Sportyano on Google Play">
-											<i class="fa-brands fa-google-play"></i> Google Play
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Hanqoul -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/hanqoul.jpg" alt="Hanqoul" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Hanqoul</h4>
-										<span class="project_card__tag">Mobile Apps · Backend</span>
-									</div>
-									<p class="project_card__desc">Multi-store delivery platform made of three apps: one for customers, one for stores and restaurants, and one for delivery partners.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://play.google.com/store/apps/details?id=com.thefirst.hanquol_customer" target="_blank" rel="noopener" title="Hanqoul Customer app on Google Play">
-											<i class="fa-brands fa-google-play"></i> Customer
-										</a>
-										<a class="project_link" href="https://apps.apple.com/us/app/id6471830715" target="_blank" rel="noopener" title="Hanqoul Customer app on App Store">
-											<i class="fa-brands fa-apple"></i> Customer
-										</a>
-										<a class="project_link" href="https://play.google.com/store/apps/details?id=com.thefirst.hankool_resturant" target="_blank" rel="noopener" title="Hanqoul Store app on Google Play">
-											<i class="fa-brands fa-google-play"></i> Store
-										</a>
-										<a class="project_link" href="https://apps.apple.com/us/app/id6473738298" target="_blank" rel="noopener" title="Hanqoul Store app on App Store">
-											<i class="fa-brands fa-apple"></i> Store
-										</a>
-										<a class="project_link" href="https://play.google.com/store/apps/details?id=com.thefirst.hanqoul.delivery" target="_blank" rel="noopener" title="Hanqoul Delivery app on Google Play">
-											<i class="fa-brands fa-google-play"></i> Delivery
-										</a>
-										<a class="project_link" href="https://apps.apple.com/us/app/id6473290307" target="_blank" rel="noopener" title="Hanqoul Delivery app on App Store">
-											<i class="fa-brands fa-apple"></i> Delivery
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- SKP - Skyline Key Properties -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/skp.jpg" alt="SKP - Skyline Key Properties" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">SKP - Skyline Key Properties</h4>
-										<span class="project_card__tag">Mobile App · Backend</span>
-									</div>
-									<p class="project_card__desc">Real estate app for buying apartments, villas, chalets and offices in Egypt, simplifying property listings and broker coordination.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://play.google.com/store/apps/details?id=com.skylinekeysproperties.skp" target="_blank" rel="noopener" title="SKP - Skyline Key Properties on Google Play">
-											<i class="fa-brands fa-google-play"></i> Google Play
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- To-Let -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/tolet.jpg" alt="To-Let" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">To-Let</h4>
-										<span class="project_card__tag">Mobile App · Backend</span>
-									</div>
-									<p class="project_card__desc">Rental app that lets users find and rent what they need in a few taps, at low cost and with zero effort.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://play.google.com/store/apps/details?id=com.thefirst.tolet" target="_blank" rel="noopener" title="To-Let on Google Play">
-											<i class="fa-brands fa-google-play"></i> Google Play
-										</a>
-										<a class="project_link" href="https://apps.apple.com/us/app/id6758267446" target="_blank" rel="noopener" title="To-Let on App Store">
-											<i class="fa-brands fa-apple"></i> App Store
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Damany -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/damany.jpg" alt="Damany" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Damany</h4>
-										<span class="project_card__tag">Mobile App · Backend</span>
-									</div>
-									<p class="project_card__desc">App for organizing invoices and warranties and managing business teams and permissions, all in one place.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://play.google.com/store/apps/details?id=com.thefirst.dmany" target="_blank" rel="noopener" title="Damany on Google Play">
-											<i class="fa-brands fa-google-play"></i> Google Play
-										</a>
-										<a class="project_link" href="https://apps.apple.com/us/app/id6790133172" target="_blank" rel="noopener" title="Damany on App Store">
-											<i class="fa-brands fa-apple"></i> App Store
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Sooq Dadsters -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/sooqdadsters.jpg" alt="Sooq Dadsters" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Sooq Dadsters</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Classifieds marketplace in Jordan for buying and selling anything, with discounts and offers from nearby stores.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://sooqdadsters.com" target="_blank" rel="noopener" title="Visit Sooq Dadsters">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Galsasa -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/galsasa.jpg" alt="Galsasa" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Galsasa</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Saudi platform for discovering and hosting social gatherings, meetups and workshops at partner restaurants.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://galsasa.com/" target="_blank" rel="noopener" title="Visit Galsasa">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Al-Morshed -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/almorshed.jpg" alt="Al-Morshed" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Al-Morshed</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">E-learning platform preparing students for the Qudurat and Tahsili exams with courses, tests and study schedules.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://almorshed-ksa.com/" target="_blank" rel="noopener" title="Visit Al-Morshed">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Tourist Street -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/tourist_street.jpg" alt="Tourist Street" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Tourist Street</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Multi-vendor online marketplace for abayas in Egypt, with nationwide shipping and cash on delivery.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://ts.royacode.com/" target="_blank" rel="noopener" title="Visit Tourist Street">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- ExMoney -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/exmoney.jpg" alt="ExMoney" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">ExMoney</h4>
-										<span class="project_card__tag">Web · Mobile</span>
-									</div>
-									<p class="project_card__desc">Personal expense tracker with shared debt ledgers for splitting bills with friends and groups and settling balances.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://exmoney.royacode.com/ar" target="_blank" rel="noopener" title="Visit ExMoney">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Bishyaka CRM -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/bishyaka_crm.jpg" alt="Bishyaka CRM" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Bishyaka CRM</h4>
-										<span class="project_card__tag">Dashboard</span>
-									</div>
-									<p class="project_card__desc">Internal CRM for Bishyaka that tracks the customer lifecycle, order conversion and retention.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://crm.bishyaka.com" target="_blank" rel="noopener" title="Visit Bishyaka CRM">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Bishyaka Operations -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/bishyaka_operation.jpg" alt="Bishyaka Operations" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Bishyaka Operations</h4>
-										<span class="project_card__tag">Dashboard</span>
-									</div>
-									<p class="project_card__desc">Operations portal that brings all of Bishyaka&#x27;s fulfilment and operation tasks into one place.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://operation.bishyaka.com" target="_blank" rel="noopener" title="Visit Bishyaka Operations">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Elite Order Assistant -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/elitetalab.jpg" alt="Elite Order Assistant" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Elite Order Assistant</h4>
-										<span class="project_card__tag">Dashboard</span>
-									</div>
-									<p class="project_card__desc">Pharmaceutical order and stock management system built for Elite Pharma Services.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://elitetalab.online" target="_blank" rel="noopener" title="Visit Elite Order Assistant">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Cairo POS -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/cairopos.jpg" alt="Cairo POS" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Cairo POS</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Online store for cashier and barcode systems, receipt printers, attendance devices and retail technology.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://www.cairopos.com/" target="_blank" rel="noopener" title="Visit Cairo POS">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Elevate Holding -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media">
-									<img src="./images/work_exp/projects/elevate.jpg" alt="Elevate Holding" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Elevate Holding</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Development services for an outsourcing and customer experience company.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://elevateholding.net/" target="_blank" rel="noopener" title="Visit Elevate Holding">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Hi-Gold -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/hi-gold.png" alt="Hi-Gold" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Hi-Gold</h4>
-										<span class="project_card__tag">Mobile App · Backend</span>
-									</div>
-									<p class="project_card__desc">Multi-vendor e-commerce application for gold trading with advanced features for buyers and sellers.</p>
-								</div>
-							</article>
-						</div>
-						<!-- IWAN -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/iwan.jpg" alt="IWAN" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">IWAN</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">AI-powered real estate platform that matches users with properties and automates broker-client interactions.</p>
-								</div>
-							</article>
-						</div>
-						<!-- OnRow -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/oncall_hq_logo.jpg" alt="OnRow" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">OnRow</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Low-code platform for faster app development, achieving a 60% reduction in build time.</p>
-								</div>
-							</article>
-						</div>
-						<!-- Olive -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/olive.png" alt="Olive" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Olive</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Content recommendation algorithms for a video platform.</p>
-								</div>
-							</article>
-						</div>
-						<!-- OnShop -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/oncall_hq_logo.jpg" alt="OnShop" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">OnShop</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Multi-merchant store platform.</p>
-								</div>
-							</article>
-						</div>
-						<!-- SmartHomes -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/smartohomes.png" alt="SmartHomes" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">SmartHomes</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Real estate platform with advanced property search that streamlines operations.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://smarthomesre.com/en" target="_blank" rel="noopener" title="Visit SmartHomes">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Dokans -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/dokans.png" alt="Dokans" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Dokans</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Multi-vendor e-commerce platform.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://drr.ae/" target="_blank" rel="noopener" title="Visit Dokans">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- Boxbyld -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/boxbyld.png" alt="Boxbyld" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Boxbyld</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Solar panel installation platform.</p>
-									<div class="project_card__links">
-										<a class="project_link" href="https://www.boxbyld.tech/" target="_blank" rel="noopener" title="Visit Boxbyld">
-											<i class="fa-solid fa-globe"></i> Website
-										</a>
-									</div>
-								</div>
-							</article>
-						</div>
-						<!-- MAKANK -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/makank.png" alt="MAKANK" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">MAKANK</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Multi-merchant platform for managing digital menus for restaurants and cafes.</p>
-								</div>
-							</article>
-						</div>
-						<!-- Athary -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/athary.jpg" alt="Athary" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Athary</h4>
-										<span class="project_card__tag">Mobile App · Backend</span>
-									</div>
-									<p class="project_card__desc">Back end of a graduation project: a mobile app that connects tourists with tour guides and attractions.</p>
-								</div>
-							</article>
-						</div>
-						<!-- Digitalisland Marketing -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-right"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/DigitalislandMarketing.png" alt="Digitalisland Marketing" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Digitalisland Marketing</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Website for a company providing online marketing services.</p>
-								</div>
-							</article>
-						</div>
-						<!-- Legal Cast -->
-						<div class="col-lg-6 col-md-12 mt-4 single_pro_container" data-aos="fade-left"
-							data-aos-duration="800" data-aos-offset="100">
-							<article class="project_card">
-								<div class="project_card__media project_card__media--logo">
-									<img src="./images/work_exp/Legal_Cast.png" alt="Legal Cast" loading="lazy">
-								</div>
-								<div class="project_card__body">
-									<div class="project_card__head">
-										<h4 class="project_card__title">Legal Cast</h4>
-										<span class="project_card__tag">Web · Full Stack</span>
-									</div>
-									<p class="project_card__desc">Landing page.</p>
-								</div>
-							</article>
-						</div>
-					</div>
-					<div class="text-center mt-5">
-						<button id="btn_show_more_projects" class="btn btn-primary btn-lg px-5 py-3">
-							<i class="fas fa-chevron-down me-2"></i>
-							Load More Projects
-							<i class="fas fa-chevron-down ms-2"></i>
-						</button>
-					</div>
-				</div>
-			</div>
-			<!-- GET IN TOUCH -->
-			<div id="contact" class="get_in_touch main_content_containers mt-5 container">
-				<h2 class="small_section_title"> GET IN TOUCH </h2>
-				<h3 class="main_section_header"> CONTACT </h3>
-				<div class="get_in_touch_section container mt-5 mb-5">
-					<div class="row">
-						<div class="col-lg-6 col-md-12 col-sm-12">
-							<div class="col-md-11 my_contact_info">
-								<div class="col-md-12 mt-5">
-									<div class="contact_section_info  p-3">
-										<h6>
-											<i class="fas text-info fa-envelope-open-text"></i>
-											<a href="mailto:abdoshokrey68@gmail.com" class="text-info ml-3 mr-3">
-												abdoshokrey68@gmail.com
-											</a>
-										</h6>
-									</div>
-								</div>
-								<div class="col-md-12 mt-5">
-									<div class="contact_section_info  p-3">
-										<h6>
-											<i class="fas text-info fa-mobile">
-											</i>
-											<a href="tel:+201129899520" class="text-info ml-3 mr-3">
-												+201129899520
-											</a>
-										</h6>
-									</div>
-								</div>
-								<div class="col-md-12 mt-5">
-									<div class="contact_section_info p-3">
-										<h6 class="text-secondary">
-											<i class="fas text-info fa-map-location-dot">
-											</i><strong>
 
-												Cairo City, Egypt.
-											</strong>
-										</h6>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-6 col-md-12 col-sm-12 send_emeil_form">
-							<form action="https://api.web3forms.com/submit" method="POST">
-								<input type="hidden" name="from_name" value="My Portfolio Contact Form">
-								<input type="hidden" name="access_key" value="d07e3c97-5c93-4c89-916e-3f44fbdde75b">
-								<input class="mt-3" type="text" name="name" placeholder="Your Full Name ... " required>
-								<input class="mt-3" type="text" name="Phone Number" placeholder="Your Phone Number ... "
-									required>
-								<input class="mt-3" type="email" name="email" placeholder="Your Email Address ... "
-									required>
-								<input class="mt-3" type="text" name="subject" placeholder="Email Subject (optional) ">
-								<textarea class="mt-3" name="message" rows="5" cols="1"
-									placeholder="Your Message Here ..." required></textarea>
-								<input type="hidden" name="redirect"
-									value="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox">
-								<button type="submit" class="btn btn-outline-info mt-5 col-md-12 btn-lg">
-									<i class="fas fa-paper-plane mr-2 ml-2"></i>
-									Submit
-								</button>
-							</form>
-						</div>
+				<div class="portrait reveal" id="portrait" style="--d:.2s">
+					<div class="portrait__ring" aria-hidden="true"></div>
+					<div class="portrait__frame">
+						<img src="./images/portrait.jpg" alt="Portrait of Abdallah Shokrey" width="960" height="960"
+							fetchpriority="high" />
+						<div class="portrait__scan" aria-hidden="true"></div>
 					</div>
+					<span class="portrait__corner portrait__corner--tl" aria-hidden="true"></span>
+					<span class="portrait__corner portrait__corner--tr" aria-hidden="true"></span>
+					<span class="portrait__corner portrait__corner--bl" aria-hidden="true"></span>
+					<span class="portrait__corner portrait__corner--br" aria-hidden="true"></span>
+					<span class="portrait__tag portrait__tag--a mono" aria-hidden="true">SUBJECT <b>A. SHOKREY</b></span>
+					<span class="portrait__tag portrait__tag--b mono" aria-hidden="true">STACK <b>PHP · LARAVEL</b></span>
+					<span class="portrait__coords mono" aria-hidden="true">30.0444°N · 31.2357°E</span>
 				</div>
 			</div>
 
-			<div class="hire_me_popup_container d-none">
-				<div class="hire_me_popup col-lg-3 col-md-4 col-sm-5 ">
-					<button class="btn close_hire_me_popup">
-						<i class="fas fa-xmark"></i>
-					</button>
-					<h4 class="h4 text-black-50 text-center p-3 arvo_font_family">
-						Hiring Platform
-					</h4>
-					<div class="platforms_container">
-						<div class="col-md-6 col-sm-10 m-auto mt-5">
-							<a href="https://www.upwork.com/freelancers/~0172b890428a379db1" target="_blank">
-								<img src="./images/careers/Upwork-Logo.6949ced2d5f3902ea0b8.png" alt="Up Work">
-							</a>
+			<a href="#about" class="scroll-cue mono" aria-label="Scroll to about">
+				<span>Scroll</span><i></i>
+			</a>
+		</section>
+
+		<!-- ABOUT -->
+		<section id="about" class="section">
+			<div class="container">
+				<header class="sec-head reveal">
+					<span class="sec-label" data-idx="01">About</span>
+					<h2 class="sec-title">Backend engineer. <em>Systems thinker.</em> Product builder.</h2>
+				</header>
+
+				<div class="about__grid">
+					<div class="about__text reveal">
+						<p>
+							<strong>Hi, I'm Abdallah Shokrey.</strong> I'm a backend-focused Software Engineer with 4+
+							years of experience building and scaling web platforms with PHP, Laravel and Symfony.
+						</p>
+						<p>
+							I work with event-driven systems using RabbitMQ and Redis, RESTful API design,
+							MySQL/PostgreSQL query optimization and Docker-based delivery. I've shipped products in
+							sports, real estate, e-commerce, solar energy, gold trading and CRM — and I can work across
+							the stack with React or Vue when needed.
+						</p>
+
+						<div class="stats">
+							<div class="stat panel glow reveal" style="--d:.05s">
+								<div class="stat__v"><span data-count="4">0</span><b>+</b></div>
+								<div class="stat__k">Years in production</div>
+							</div>
+							<div class="stat panel glow reveal" style="--d:.1s">
+								<div class="stat__v"><span data-count="28">0</span></div>
+								<div class="stat__k">Products shipped</div>
+							</div>
+							<div class="stat panel glow reveal" style="--d:.15s">
+								<div class="stat__v">~<span data-count="15">0</span><b>K</b></div>
+								<div class="stat__k">Users on Sportyano's backend</div>
+							</div>
+							<div class="stat panel glow reveal" style="--d:.2s">
+								<div class="stat__v">&lt;<span data-count="3">0</span><b>s</b></div>
+								<div class="stat__k">Load time after rescuing timed-out pages</div>
+							</div>
 						</div>
 					</div>
-				</div>
-			</div>
 
-			<!-- Profile Image Modal -->
-			<div class="profile_image_modal d-none">
-				<div class="profile_modal_overlay"></div>
-				<div class="profile_modal_content">
-					<button class="btn close_profile_modal">
-						<i class="fas fa-times"></i>
-					</button>
-					<div class="profile_modal_image_container">
-						<img src="./images/328846155_507202214881574_3942122195554899770_n.png" alt="Abdallah Shokrey">
+					<div class="term panel reveal" style="--d:.1s">
+						<div class="term__bar">
+							<i></i><i></i><i></i>
+							<span class="mono">~/abdallah — zsh</span>
+						</div>
+						<pre class="term__body mono" id="term" aria-label="Profile summary"></pre>
 					</div>
 				</div>
 			</div>
 		</section>
-		<div class="go_up_btn">
-			<button class="btn btn-dark">
-				<i class="fa-solid fa-arrow-up"></i>
-			</button>
+
+		<!-- SERVICES -->
+		<section id="services" class="section">
+			<div class="container">
+				<header class="sec-head reveal">
+					<span class="sec-label" data-idx="02">What I do</span>
+					<h2 class="sec-title">From architecture to <em>production.</em></h2>
+				</header>
+
+				<div class="svc">
+					<article class="svc__card panel glow reveal">
+						<span class="svc__n mono">/01</span>
+						<div class="svc__ico"><i class="fa-solid fa-server"></i></div>
+						<h3 class="svc__t">Backend &amp; APIs</h3>
+						<p class="svc__d">RESTful and GraphQL APIs designed for clarity and speed, built on Laravel and
+							Symfony.</p>
+					</article>
+					<article class="svc__card panel glow reveal" style="--d:.08s">
+						<span class="svc__n mono">/02</span>
+						<div class="svc__ico"><i class="fa-solid fa-diagram-project"></i></div>
+						<h3 class="svc__t">Event-driven systems</h3>
+						<p class="svc__d">Async workflows with RabbitMQ, Redis and queues that keep platforms responsive
+							under load.</p>
+					</article>
+					<article class="svc__card panel glow reveal" style="--d:.16s">
+						<span class="svc__n mono">/03</span>
+						<div class="svc__ico"><i class="fa-solid fa-gauge-high"></i></div>
+						<h3 class="svc__t">Performance engineering</h3>
+						<p class="svc__d">Query tuning, indexing and API restructuring — slow pages brought from
+							timeouts to under 3 seconds.</p>
+					</article>
+					<article class="svc__card panel glow reveal" style="--d:.24s">
+						<span class="svc__n mono">/04</span>
+						<div class="svc__ico"><i class="fa-solid fa-layer-group"></i></div>
+						<h3 class="svc__t">Full-stack delivery</h3>
+						<p class="svc__d">React or Vue front ends, Docker-based delivery and CI/CD — from first commit
+							to production.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- SKILLS -->
+		<section id="skills" class="section section--stack">
+			<div class="container">
+				<header class="sec-head reveal">
+					<span class="sec-label" data-idx="03">Stack</span>
+					<h2 class="sec-title">The toolbox behind <em>every build.</em></h2>
+					<p class="sec-sub">My core stack is PHP 8 with Laravel and Symfony, backed by MySQL and PostgreSQL,
+						RabbitMQ and Redis, and delivered with Docker and CI/CD.</p>
+				</header>
+			</div>
+
+			<div class="marquee" aria-hidden="true">
+				<div class="marquee__track">
+					<span class="marquee__item">PHP 8</span>
+					<span class="marquee__item">Laravel</span>
+					<span class="marquee__item">Symfony</span>
+					<span class="marquee__item">RabbitMQ</span>
+					<span class="marquee__item">Redis</span>
+					<span class="marquee__item">PostgreSQL</span>
+					<span class="marquee__item">Docker</span>
+				</div>
+			</div>
+			<div class="marquee marquee--rev" aria-hidden="true">
+				<div class="marquee__track">
+					<span class="marquee__item">MySQL</span>
+					<span class="marquee__item">TypeScript</span>
+					<span class="marquee__item">React</span>
+					<span class="marquee__item">Vue</span>
+					<span class="marquee__item">Node.js</span>
+					<span class="marquee__item">GraphQL</span>
+					<span class="marquee__item">AWS</span>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="stack">
+					<div class="stack__g panel glow reveal">
+						<h3 class="stack__t"><span>Backend</span><small>07</small></h3>
+						<div class="chips">
+							<span class="chip">PHP 8</span><span class="chip">Laravel</span><span
+								class="chip">Symfony</span><span class="chip">Node.js</span><span
+								class="chip">Eloquent</span><span class="chip">Doctrine</span><span class="chip">Laravel
+								Queues</span>
+						</div>
+					</div>
+					<div class="stack__g panel glow reveal" style="--d:.05s">
+						<h3 class="stack__t"><span>Architecture</span><small>06</small></h3>
+						<div class="chips">
+							<span class="chip">Microservices</span><span class="chip">Event-Driven</span><span
+								class="chip">Distributed Systems</span><span class="chip">OOP</span><span
+								class="chip">SOLID</span><span class="chip">Design Patterns</span>
+						</div>
+					</div>
+					<div class="stack__g panel glow reveal" style="--d:.1s">
+						<h3 class="stack__t"><span>Messaging &amp; Caching</span><small>02</small></h3>
+						<div class="chips"><span class="chip">RabbitMQ</span><span class="chip">Redis</span></div>
+					</div>
+					<div class="stack__g panel glow reveal" style="--d:.15s">
+						<h3 class="stack__t"><span>APIs</span><small>03</small></h3>
+						<div class="chips"><span class="chip">RESTful APIs</span><span class="chip">GraphQL</span><span
+								class="chip">WebSockets</span></div>
+					</div>
+					<div class="stack__g panel glow reveal">
+						<h3 class="stack__t"><span>Databases</span><small>04</small></h3>
+						<div class="chips"><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span
+								class="chip">Query Optimization</span><span class="chip">Indexing</span></div>
+					</div>
+					<div class="stack__g panel glow reveal" style="--d:.05s">
+						<h3 class="stack__t"><span>Testing</span><small>02</small></h3>
+						<div class="chips"><span class="chip">PHPUnit</span><span class="chip">Pest</span></div>
+					</div>
+					<div class="stack__g panel glow reveal" style="--d:.1s">
+						<h3 class="stack__t"><span>DevOps &amp; Cloud</span><small>07</small></h3>
+						<div class="chips">
+							<span class="chip">Docker</span><span class="chip">Docker Compose</span><span
+								class="chip">CI/CD</span><span class="chip">NGINX</span><span
+								class="chip">Linux</span><span class="chip">AWS (EC2, S3, RDS)</span><span
+								class="chip">Git</span>
+						</div>
+					</div>
+					<div class="stack__g panel glow reveal" style="--d:.15s">
+						<h3 class="stack__t"><span>Frontend</span><small>04</small></h3>
+						<div class="chips"><span class="chip">React.js</span><span class="chip">Vue.js</span><span
+								class="chip">JavaScript (ES6+)</span><span class="chip">TypeScript</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- EXPERIENCE -->
+		<section id="experiences" class="section">
+			<div class="container">
+				<header class="sec-head reveal">
+					<span class="sec-label" data-idx="04">Experience</span>
+					<h2 class="sec-title">Where I've been <em>shipping.</em></h2>
+				</header>
+
+				<ol class="tl" id="timeline">
+					<li class="tl__line" aria-hidden="true"><span class="tl__fill"></span></li>
+
+					<li class="tl__item">
+						<div class="tl__when mono">07/2025 — Present <span class="tl__now">Now</span></div>
+						<div class="tl__node" aria-hidden="true"></div>
+						<article class="tl__card panel glow">
+							<div class="tl__head">
+								<h3 class="tl__co">The First Agency</h3>
+								<span class="tl__role">Full Stack Developer</span>
+							</div>
+							<p class="tl__sum">Software house delivering scalable digital solutions across multiple
+								industries.</p>
+							<ul class="tl__list">
+								<li>Built and maintained ~12 production systems for clients using Laravel and MySQL,
+									including gold-trading platforms (Hi-Gold), CRM systems and a product-rental
+									platform.</li>
+								<li>Rescued slow pages that were hitting request timeouts, bringing them under 3 seconds
+									through query tuning, indexing and API restructuring.</li>
+								<li>Raised code quality across full-stack projects by applying clean-code standards,
+									SOLID principles and structured refactoring.</li>
+								<li>Improved internal development workflows to reduce delivery time and operational
+									mistakes.</li>
+							</ul>
+						</article>
+					</li>
+
+					<li class="tl__item">
+						<div class="tl__when mono">10/2024 — 07/2025</div>
+						<div class="tl__node" aria-hidden="true"></div>
+						<article class="tl__card panel glow">
+							<div class="tl__head">
+								<h3 class="tl__co">Sportyano</h3>
+								<span class="tl__role">Back-End Developer</span>
+							</div>
+							<p class="tl__sum">Sports-tech platform connecting athletes, clubs and fans.</p>
+							<ul class="tl__list">
+								<li>Built and optimized the backend of a sports platform with ~15,000 users, covering
+									bookings, events and athlete engagement.</li>
+								<li>Delivered performance-driven features and improved application performance ahead of
+									the production launch — recognized with a Certificate of Appreciation.</li>
+							</ul>
+						</article>
+					</li>
+
+					<li class="tl__item">
+						<div class="tl__when mono">05/2024 — 10/2024</div>
+						<div class="tl__node" aria-hidden="true"></div>
+						<article class="tl__card panel glow">
+							<div class="tl__head">
+								<h3 class="tl__co">On Call</h3>
+								<span class="tl__role">Full Stack Developer</span>
+							</div>
+							<p class="tl__sum">Web applications for internal process automation and client platforms.
+							</p>
+							<ul class="tl__list">
+								<li>Built and maintained web applications, including gym-management systems and a
+									multi-vendor POS platform, using Laravel and MySQL.</li>
+								<li>Streamlined internal processes, increasing team efficiency and productivity.</li>
+							</ul>
+						</article>
+					</li>
+
+					<li class="tl__item">
+						<div class="tl__when mono">07/2022 — 04/2024</div>
+						<div class="tl__node" aria-hidden="true"></div>
+						<article class="tl__card panel glow">
+							<div class="tl__head">
+								<h3 class="tl__co">Elevate</h3>
+								<span class="tl__role">Full Stack Developer</span>
+							</div>
+							<p class="tl__sum">Solar panel maintenance, installation and financing provider.</p>
+							<ul class="tl__list">
+								<li>Designed and developed scalable web applications supporting Elevate’s solar
+									maintenance, installation and financing services, including Boxbyld, a solar panel
+									installation platform.</li>
+								<li>Improved user engagement on the company’s customer-facing platforms.</li>
+							</ul>
+						</article>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<!-- WORK -->
+		<section id="work" class="section">
+			<div class="container">
+				<header class="sec-head reveal">
+					<span class="sec-label" data-idx="05">Selected work</span>
+					<h2 class="sec-title">Products in the wild, <em>built to scale.</em></h2>
+					<p class="sec-sub">Platforms, mobile back ends and dashboards shipped to real users. Open any
+						project for details and live links.</p>
+				</header>
+
+				<div class="filters reveal" role="toolbar" aria-label="Filter projects">
+					<button class="filter is-active" type="button" data-filter="all">All <small>16</small></button>
+					<button class="filter" type="button" data-filter="web">Web <small>12</small></button>
+					<button class="filter" type="button" data-filter="mobile">Mobile <small>7</small></button>
+					<button class="filter" type="button" data-filter="dashboard">Dashboards <small>3</small></button>
+				</div>
+
+				<div class="bento" id="bento">
+					<!-- 01 Bishyaka -->
+					<article class="pcard pcard--xl glow" data-cat="web mobile" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/bishyaka.jpg" alt="Bishyaka"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">01</span><span class="pcard__tag">Web ·
+								Mobile</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Bishyaka</h3>
+							<p class="pcard__desc">Online fashion platform for clothing, beauty and styling products,
+								with a full e-commerce experience on web and mobile.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://bishyaka.com/"><i class="fa-solid fa-globe"></i> Website</a>
+							<a href="https://play.google.com/store/apps/details?id=com.bishyaka.consumer.work"><i
+									class="fa-brands fa-google-play"></i> Google Play</a>
+						</template>
+					</article>
+
+					<!-- 02 Sportyano -->
+					<article class="pcard glow" data-cat="web mobile" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/sportyano.jpg" alt="Sportyano"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">02</span><span class="pcard__tag">Web ·
+								Mobile</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Sportyano</h3>
+							<p class="pcard__desc">Sports digital platform for booking courts and joining activities and
+								academies, with a catalog of talents, academies and playgrounds.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://sportyano.com/"><i class="fa-solid fa-globe"></i> Website</a>
+							<a href="https://play.google.com/store/apps/details?id=com.sportyano.app"><i
+									class="fa-brands fa-google-play"></i> Google Play</a>
+						</template>
+					</article>
+
+					<!-- 03 Hanqoul -->
+					<article class="pcard glow" data-cat="mobile" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/hanqoul.jpg" alt="Hanqoul"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">03</span><span class="pcard__tag">Mobile Apps ·
+								Backend</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Hanqoul</h3>
+							<p class="pcard__desc">Multi-store delivery platform made of three apps: one for customers,
+								one for stores and restaurants, and one for delivery partners.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://play.google.com/store/apps/details?id=com.thefirst.hanquol_customer"><i
+									class="fa-brands fa-google-play"></i> Customer</a>
+							<a href="https://apps.apple.com/us/app/id6471830715"><i class="fa-brands fa-apple"></i>
+								Customer</a>
+							<a href="https://play.google.com/store/apps/details?id=com.thefirst.hankool_resturant"><i
+									class="fa-brands fa-google-play"></i> Store</a>
+							<a href="https://apps.apple.com/us/app/id6473738298"><i class="fa-brands fa-apple"></i>
+								Store</a>
+							<a href="https://play.google.com/store/apps/details?id=com.thefirst.hanqoul.delivery"><i
+									class="fa-brands fa-google-play"></i> Delivery</a>
+							<a href="https://apps.apple.com/us/app/id6473290307"><i class="fa-brands fa-apple"></i>
+								Delivery</a>
+						</template>
+					</article>
+
+					<!-- 04 SKP -->
+					<article class="pcard glow" data-cat="mobile" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/skp.jpg"
+								alt="SKP - Skyline Key Properties" loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">04</span><span class="pcard__tag">Mobile App ·
+								Backend</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">SKP — Skyline Key Properties</h3>
+							<p class="pcard__desc">Real estate app for buying apartments, villas, chalets and offices in
+								Egypt, simplifying property listings and broker coordination.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://play.google.com/store/apps/details?id=com.skylinekeysproperties.skp"><i
+									class="fa-brands fa-google-play"></i> Google Play</a>
+						</template>
+					</article>
+
+					<!-- 05 To-Let -->
+					<article class="pcard glow" data-cat="mobile" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/tolet.jpg" alt="To-Let"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">05</span><span class="pcard__tag">Mobile App ·
+								Backend</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">To-Let</h3>
+							<p class="pcard__desc">Rental app that lets users find and rent what they need in a few taps,
+								at low cost and with zero effort.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://play.google.com/store/apps/details?id=com.thefirst.tolet"><i
+									class="fa-brands fa-google-play"></i> Google Play</a>
+							<a href="https://apps.apple.com/us/app/id6758267446"><i class="fa-brands fa-apple"></i> App
+								Store</a>
+						</template>
+					</article>
+
+					<!-- 06 Damany -->
+					<article class="pcard glow" data-cat="mobile" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/damany.jpg" alt="Damany"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">06</span><span class="pcard__tag">Mobile App ·
+								Backend</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Damany</h3>
+							<p class="pcard__desc">App for organizing invoices and warranties and managing business teams
+								and permissions, all in one place.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://play.google.com/store/apps/details?id=com.thefirst.dmany"><i
+									class="fa-brands fa-google-play"></i> Google Play</a>
+							<a href="https://apps.apple.com/us/app/id6790133172"><i class="fa-brands fa-apple"></i> App
+								Store</a>
+						</template>
+					</article>
+
+					<!-- 07 Sooq Dadsters -->
+					<article class="pcard pcard--wide glow" data-cat="web" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/sooqdadsters.jpg"
+								alt="Sooq Dadsters" loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">07</span><span class="pcard__tag">Web · Full
+								Stack</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Sooq Dadsters</h3>
+							<p class="pcard__desc">Classifieds marketplace in Jordan for buying and selling anything, with
+								discounts and offers from nearby stores.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://sooqdadsters.com"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 08 Galsasa -->
+					<article class="pcard glow" data-cat="web" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/galsasa.jpg" alt="Galsasa"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">08</span><span class="pcard__tag">Web · Full
+								Stack</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Galsasa</h3>
+							<p class="pcard__desc">Saudi platform for discovering and hosting social gatherings, meetups
+								and workshops at partner restaurants.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://galsasa.com/"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 09 Al-Morshed -->
+					<article class="pcard pcard--xl pcard--right glow" data-cat="web" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/almorshed.jpg" alt="Al-Morshed"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">09</span><span class="pcard__tag">Web · Full
+								Stack</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Al-Morshed</h3>
+							<p class="pcard__desc">E-learning platform preparing students for the Qudurat and Tahsili
+								exams with courses, tests and study schedules.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://almorshed-ksa.com/"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 10 Tourist Street -->
+					<article class="pcard glow" data-cat="web" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/tourist_street.jpg"
+								alt="Tourist Street" loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">10</span><span class="pcard__tag">Web · Full
+								Stack</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Tourist Street</h3>
+							<p class="pcard__desc">Multi-vendor online marketplace for abayas in Egypt, with nationwide
+								shipping and cash on delivery.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://ts.royacode.com/"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 11 ExMoney -->
+					<article class="pcard glow" data-cat="web mobile" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/exmoney.jpg" alt="ExMoney"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">11</span><span class="pcard__tag">Web ·
+								Mobile</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">ExMoney</h3>
+							<p class="pcard__desc">Personal expense tracker with shared debt ledgers for splitting bills
+								with friends and groups and settling balances.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://exmoney.royacode.com/ar"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 12 Bishyaka CRM -->
+					<article class="pcard glow" data-cat="web dashboard" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/bishyaka_crm.jpg"
+								alt="Bishyaka CRM" loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">12</span><span
+								class="pcard__tag">Dashboard</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Bishyaka CRM</h3>
+							<p class="pcard__desc">Internal CRM for Bishyaka that tracks the customer lifecycle, order
+								conversion and retention.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://crm.bishyaka.com"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 13 Bishyaka Operations -->
+					<article class="pcard glow" data-cat="web dashboard" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/bishyaka_operation.jpg"
+								alt="Bishyaka Operations" loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">13</span><span
+								class="pcard__tag">Dashboard</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Bishyaka Operations</h3>
+							<p class="pcard__desc">Operations portal that brings all of Bishyaka's fulfilment and
+								operation tasks into one place.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://operation.bishyaka.com"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 14 Elite Order Assistant -->
+					<article class="pcard glow" data-cat="web dashboard" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/elitetalab.jpg"
+								alt="Elite Order Assistant" loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">14</span><span
+								class="pcard__tag">Dashboard</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Elite Order Assistant</h3>
+							<p class="pcard__desc">Pharmaceutical order and stock management system built for Elite
+								Pharma Services.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://elitetalab.online"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 15 Cairo POS -->
+					<article class="pcard glow" data-cat="web" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/cairopos.jpg" alt="Cairo POS"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">15</span><span class="pcard__tag">Web · Full
+								Stack</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Cairo POS</h3>
+							<p class="pcard__desc">Online store for cashier and barcode systems, receipt printers,
+								attendance devices and retail technology.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://www.cairopos.com/"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+
+					<!-- 16 Elevate Holding -->
+					<article class="pcard pcard--wide glow" data-cat="web" tabindex="0" role="button">
+						<div class="pcard__media"><img src="./images/work_exp/projects/elevate.jpg" alt="Elevate Holding"
+								loading="lazy" /></div>
+						<div class="pcard__shade"></div>
+						<div class="pcard__top"><span class="pcard__idx">16</span><span class="pcard__tag">Web · Full
+								Stack</span></div>
+						<div class="pcard__info">
+							<h3 class="pcard__title">Elevate Holding</h3>
+							<p class="pcard__desc">Development services for an outsourcing and customer experience
+								company.</p>
+						</div>
+						<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round">
+								<path d="M7 17L17 7M8 7h9v9" />
+							</svg></span>
+						<template class="pcard__links">
+							<a href="https://elevateholding.net/"><i class="fa-solid fa-globe"></i> Website</a>
+						</template>
+					</article>
+				</div>
+
+				<!-- Archive -->
+				<div class="archive">
+					<div class="archive__head reveal">
+						<h3 class="archive__title">Archive</h3>
+						<span class="mono archive__meta">12 more builds · 2022 → 2025</span>
+					</div>
+					<ul class="alist">
+						<li><div class="arow reveal" data-img="./images/work_exp/hi-gold.png">
+							<span class="arow__idx mono">17</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/hi-gold.png" alt="" loading="lazy" />Hi-Gold</span>
+							<span class="arow__desc">Multi-vendor e-commerce application for gold trading with advanced features for buyers and sellers.</span>
+							<span class="arow__tag mono">Mobile · Backend</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+						<li><div class="arow reveal" data-img="./images/work_exp/iwan.jpg">
+							<span class="arow__idx mono">18</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/iwan.jpg" alt="" loading="lazy" />IWAN</span>
+							<span class="arow__desc">AI-powered real estate platform that matches users with properties and automates broker-client interactions.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+						<li><div class="arow reveal" data-img="./images/work_exp/oncall_hq_logo.jpg">
+							<span class="arow__idx mono">19</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/oncall_hq_logo.jpg" alt="" loading="lazy" />OnRow</span>
+							<span class="arow__desc">Low-code platform for faster app development, achieving a 60% reduction in build time.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+						<li><div class="arow reveal" data-img="./images/work_exp/olive.png">
+							<span class="arow__idx mono">20</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/olive.png" alt="" loading="lazy" />Olive</span>
+							<span class="arow__desc">Content recommendation algorithms for a video platform.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+						<li><div class="arow reveal" data-img="./images/work_exp/oncall_hq_logo.jpg">
+							<span class="arow__idx mono">21</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/oncall_hq_logo.jpg" alt="" loading="lazy" />OnShop</span>
+							<span class="arow__desc">Multi-merchant store platform.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+						<li><a class="arow reveal" href="https://smarthomesre.com/en" target="_blank" rel="noopener" data-img="./images/work_exp/smartohomes.png">
+							<span class="arow__idx mono">22</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/smartohomes.png" alt="" loading="lazy" />SmartHomes</span>
+							<span class="arow__desc">Real estate platform with advanced property search that streamlines operations.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+						</a></li>
+						<li><a class="arow reveal" href="https://drr.ae/" target="_blank" rel="noopener" data-img="./images/work_exp/dokans.png">
+							<span class="arow__idx mono">23</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/dokans.png" alt="" loading="lazy" />Dokans</span>
+							<span class="arow__desc">Multi-vendor e-commerce platform.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+						</a></li>
+						<li><a class="arow reveal" href="https://www.boxbyld.tech/" target="_blank" rel="noopener" data-img="./images/work_exp/boxbyld.png">
+							<span class="arow__idx mono">24</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/boxbyld.png" alt="" loading="lazy" />Boxbyld</span>
+							<span class="arow__desc">Solar panel installation platform.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+						</a></li>
+						<li><div class="arow reveal" data-img="./images/work_exp/makank.png">
+							<span class="arow__idx mono">25</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/makank.png" alt="" loading="lazy" />MAKANK</span>
+							<span class="arow__desc">Multi-merchant platform for managing digital menus for restaurants and cafes.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+						<li><div class="arow reveal" data-img="./images/work_exp/athary.jpg">
+							<span class="arow__idx mono">26</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/athary.jpg" alt="" loading="lazy" />Athary</span>
+							<span class="arow__desc">Back end of a graduation project: a mobile app that connects tourists with tour guides and attractions.</span>
+							<span class="arow__tag mono">Mobile · Backend</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+						<li><div class="arow reveal" data-img="./images/work_exp/DigitalislandMarketing.png">
+							<span class="arow__idx mono">27</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/DigitalislandMarketing.png" alt="" loading="lazy" />Digitalisland Marketing</span>
+							<span class="arow__desc">Website for a company providing online marketing services.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+						<li><div class="arow reveal" data-img="./images/work_exp/Legal_Cast.png">
+							<span class="arow__idx mono">28</span>
+							<span class="arow__name"><img class="arow__thumb" src="./images/work_exp/Legal_Cast.png" alt="" loading="lazy" />Legal Cast</span>
+							<span class="arow__desc">Landing page.</span>
+							<span class="arow__tag mono">Web · Full Stack</span>
+							<span class="arow__go is-off" title="Private deployment"><i class="fa-solid fa-lock"></i></span>
+						</div></li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- EDUCATION -->
+		<section id="education" class="section">
+			<div class="container">
+				<header class="sec-head reveal">
+					<span class="sec-label" data-idx="06">Education</span>
+					<h2 class="sec-title">Self-taught, then <em>certified.</em></h2>
+				</header>
+				<div class="edu">
+					<article class="edu__card panel glow reveal">
+						<div class="svc__ico"><i class="fa-solid fa-microchip"></i></div>
+						<span class="edu__when mono">Aug 2021 — Apr 2022</span>
+						<h3 class="edu__t">Information Technology Institute (ITI)</h3>
+						<p class="edu__d">Software Engineering Diploma — Back-End Development.</p>
+					</article>
+					<article class="edu__card panel glow reveal" style="--d:.08s">
+						<div class="svc__ico"><i class="fa-solid fa-scale-balanced"></i></div>
+						<span class="edu__when mono">2017 — 2021</span>
+						<h3 class="edu__t">Bachelor's degree in Law</h3>
+						<p class="edu__d">Faculty of Law, Aswan University — Good overall rating.</p>
+					</article>
+					<article class="edu__card panel glow reveal" style="--d:.16s">
+						<div class="svc__ico"><i class="fa-solid fa-award"></i></div>
+						<span class="edu__when mono">2025</span>
+						<h3 class="edu__t">Certificate of Appreciation — Sportyano</h3>
+						<p class="edu__d">Awarded for performance improvements and the production launch of the
+							Sportyano platform.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- CONTACT -->
+		<section id="contact" class="section">
+			<div class="container contact__grid">
+				<div class="contact__side">
+					<span class="sec-label reveal" data-idx="07">Contact</span>
+					<h2 class="contact__big reveal">Have a system to build? <em>Let's talk.</em></h2>
+
+					<div class="clinks">
+						<div class="clink panel glow reveal">
+							<span class="clink__ico"><i class="fa-solid fa-envelope"></i></span>
+							<a class="clink__body" href="mailto:abdoshokrey68@gmail.com">
+								<span class="clink__k mono">Email</span>
+								<span class="clink__v">abdoshokrey68@gmail.com</span>
+							</a>
+							<button class="clink__act" type="button" data-copy="abdoshokrey68@gmail.com"
+								aria-label="Copy email address"><i class="fa-regular fa-copy"></i></button>
+						</div>
+						<div class="clink panel glow reveal" style="--d:.06s">
+							<span class="clink__ico"><i class="fa-solid fa-phone"></i></span>
+							<a class="clink__body" href="tel:+201129899520">
+								<span class="clink__k mono">Phone</span>
+								<span class="clink__v">+20 112 989 9520</span>
+							</a>
+							<a class="clink__act" href="https://wa.me/201129899520" target="_blank" rel="noopener"
+								aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+						</div>
+						<div class="clink panel glow reveal" style="--d:.12s">
+							<span class="clink__ico"><i class="fa-solid fa-location-dot"></i></span>
+							<div class="clink__body">
+								<span class="clink__k mono">Based in</span>
+								<span class="clink__v">Cairo, Egypt · open to remote</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="socials reveal">
+						<a class="social magnetic" href="https://github.com/abdoshokrey68" target="_blank" rel="noopener"
+							aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+						<a class="social magnetic" href="https://www.linkedin.com/in/abdallah-shokrey/" target="_blank"
+							rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+						<a class="social magnetic" href="https://wa.me/201129899520" target="_blank" rel="noopener"
+							aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+						<a class="social magnetic" href="https://www.facebook.com/BooDY.01149743903" target="_blank"
+							rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+						<a class="social social--wide magnetic" href="https://www.upwork.com/freelancers/~0172b890428a379db1"
+							target="_blank" rel="noopener"><i class="fa-solid fa-briefcase"></i> Hire on Upwork</a>
+					</div>
+				</div>
+
+				<form class="form panel reveal" id="contactForm" action="https://api.web3forms.com/submit"
+					method="POST" style="--d:.1s">
+					<input type="hidden" name="from_name" value="My Portfolio Contact Form" />
+					<input type="hidden" name="access_key" value="d07e3c97-5c93-4c89-916e-3f44fbdde75b" />
+					<div class="form__head">
+						<span class="mono">New message</span>
+						<span class="mono form__state"><i class="status__dot"></i>Channel open</span>
+					</div>
+					<label class="fld">
+						<input type="text" name="name" placeholder=" " required autocomplete="name" />
+						<span>Full name</span>
+					</label>
+					<label class="fld">
+						<input type="tel" name="Phone Number" placeholder=" " required autocomplete="tel" />
+						<span>Phone number</span>
+					</label>
+					<label class="fld fld--full">
+						<input type="email" name="email" placeholder=" " required autocomplete="email" />
+						<span>Email address</span>
+					</label>
+					<label class="fld fld--full">
+						<input type="text" name="subject" placeholder=" " />
+						<span>Subject (optional)</span>
+					</label>
+					<label class="fld fld--full">
+						<textarea name="message" rows="5" placeholder=" " required></textarea>
+						<span>Tell me about your project</span>
+					</label>
+					<div class="form__foot">
+						<span class="mono form__note">Sent securely via Web3Forms</span>
+						<button type="submit" class="btn btn--primary magnetic" id="sendBtn">
+							<span class="btn__label">Send message</span>
+							<i class="fa-solid fa-paper-plane"></i>
+						</button>
+					</div>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<div class="footer__big" aria-hidden="true">SHOKREY</div>
+		<div class="container footer__row">
+			<span>© <span id="year"></span> Abdallah Shokrey · Designed &amp; engineered in Cairo</span>
+			<nav class="footer__links" aria-label="Footer">
+				<a href="./its_me.html">My Draw</a>
+				<a href="./files/Abdallah Shokrey.pdf" download>CV</a>
+				<button type="button" data-open-palette>Command palette <kbd>Ctrl K</kbd></button>
+				<a href="#home">Back to top ↑</a>
+			</nav>
+		</div>
+	</footer>
+
+	<!-- Floating preview for archive rows -->
+	<div class="apreview" id="apreview" aria-hidden="true"><div class="apreview__in"><img alt="" /></div></div>
+
+	<!-- Back to top -->
+	<a href="#home" class="totop" id="totop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+	<!-- Project viewer -->
+	<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" aria-hidden="true">
+		<div class="viewer__bg" data-close></div>
+		<div class="viewer__panel">
+			<div class="viewer__media"><img id="viewerImg" alt="" /></div>
+			<div class="viewer__body">
+				<div class="viewer__bar">
+					<span class="mono viewer__count" id="viewerCount">01 / 16</span>
+					<div class="viewer__nav">
+						<button class="vbtn" type="button" data-prev aria-label="Previous project"><i
+								class="fa-solid fa-chevron-left"></i></button>
+						<button class="vbtn" type="button" data-next aria-label="Next project"><i
+								class="fa-solid fa-chevron-right"></i></button>
+						<button class="vbtn" type="button" data-close aria-label="Close"><i
+								class="fa-solid fa-xmark"></i></button>
+					</div>
+				</div>
+				<span class="viewer__tag mono" id="viewerTag"></span>
+				<h3 class="viewer__title" id="viewerTitle"></h3>
+				<p class="viewer__desc" id="viewerDesc"></p>
+				<div class="viewer__links" id="viewerLinks"></div>
+				<p class="viewer__hint mono">← → to browse · Esc to close</p>
+			</div>
 		</div>
 	</div>
 
-	<!-- Lottie -->
-	<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+	<!-- Command palette -->
+	<div class="palette" id="palette" aria-hidden="true">
+		<div class="palette__bg" data-close></div>
+		<div class="palette__box" role="dialog" aria-modal="true" aria-label="Command palette">
+			<div class="palette__in">
+				<i class="fa-solid fa-magnifying-glass"></i>
+				<input id="paletteInput" type="text" placeholder="Type a command or search projects…"
+					autocomplete="off" spellcheck="false" aria-controls="paletteList" />
+				<kbd>Esc</kbd>
+			</div>
+			<ul class="palette__list" id="paletteList" role="listbox"></ul>
+			<div class="palette__foot mono"><span>↑↓ navigate</span><span>↵ select</span><span>Ctrl K toggle</span></div>
+		</div>
+	</div>
 
-	<!-- Swiper Script -->
-	<script src="./js/swiper-bundle.min.js"></script>
+	<!-- Toast -->
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-	<!-- Bootstrap -->
-	<script src="./js/popper.min.js"></script>
-	<script src="./js/bootstrap.min.js"></script>
-
-	<!-- Jquery -->
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js"
-		integrity="sha512-STof4xm1wgkfm7heWqFJVn58Hm3EtS31XFaagaa8VMReCXAkQnJZ+jEy8PCC/iT18dFy95WcExNHFTqLyp72eQ=="
-		crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-	<!-- Main Script -->
-	<script src="js/script.js"></script>
-
-	<!-- AOS Animation -->
-	<!-- AOS Script -->
-	<link href="./css/aos.css" rel="stylesheet">
-	<script src="./js/aos.js"></script>
-	<script>
-		AOS.init();
-	</script>
+	<script src="./js/future.js" defer></script>
 </body>
 
 </html>
