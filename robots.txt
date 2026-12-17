@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdoshokrey68.github.io/portfolio.github.io/sitemap.xml

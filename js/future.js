@@ -15,6 +15,10 @@
 	const pad = (n, l = 2) => String(Math.floor(n)).padStart(l, "0");
 	const mmss = (s) => `${pad(s / 60)}:${pad(s % 60)}`;
 	const bus = new EventTarget();
+	const APP = {}; // cross-feature hooks (terminal, palette, i18n)
+	const I18N = { lang: "en", dict: null };
+	const t = (s) => (I18N.lang === "ar" && I18N.dict && I18N.dict[s]) || s;
+	const LOC = () => (I18N.lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB");
 	let gateDone = false;
 
 	/* ---------------- Theme tokens for canvases ---------------- */
@@ -50,7 +54,7 @@
 		const sync = () => {
 			const light = root.getAttribute("data-theme") === "light";
 			if (meta) meta.content = light ? "#f3f4f8" : "#05060a";
-			if (btn) btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+			if (btn) btn.setAttribute("aria-label", t(light ? "Switch to dark mode" : "Switch to light mode"));
 			readTheme();
 			bus.dispatchEvent(new Event("theme"));
 		};
@@ -98,7 +102,7 @@
 			// Boot lines
 			const lines = [
 				"initializing physics engine",
-				"loading sectors · 08",
+				"loading sectors · 09",
 				"mounting /projects · 29 entries",
 				"linking php · laravel · rabbitmq · redis",
 				"calibrating optics",
@@ -179,6 +183,105 @@
 		});
 	}
 
+	/* ---------------- Language: English / العربية ---------------- */
+	function i18n() {
+		const btn = $("#langBtn");
+		const SKIP = "script,style,#term,.code__pre,.code__file,.gate,.cockpit,.sim__log,kbd,svg,canvas,.gh__repos,[data-scramble],[data-noi18n]";
+		const ATTRS = ["placeholder", "aria-label", "title"];
+		const textOrig = new Map();
+		const attrOrig = new Map();
+		const norm = (x) => x.replace(/\s+/g, " ").trim();
+		const scrambles = $$("[data-scramble]");
+		scrambles.forEach((el) => (el.dataset.en = norm(el.textContent)));
+		const enTitle = document.title;
+
+		const roots = () => {
+			const list = [document.body];
+			const walkT = (r) => r.querySelectorAll("template").forEach((tp) => {
+				list.push(tp.content);
+				walkT(tp.content);
+			});
+			walkT(document.body);
+			return list;
+		};
+
+		const translate = (dict) => {
+			roots().forEach((root) => {
+				const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+				let n;
+				while ((n = w.nextNode())) {
+					const v = n.nodeValue;
+					const key = norm(v);
+					if (!key || !dict[key]) continue;
+					const p = n.parentElement;
+					if (p && p.closest(SKIP)) continue;
+					if (!textOrig.has(n)) textOrig.set(n, v);
+					n.nodeValue = v.match(/^\s*/)[0] + dict[key] + v.match(/\s*$/)[0];
+				}
+				root.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(",")).forEach((el) => {
+					if (el.closest(SKIP)) return;
+					ATTRS.forEach((a) => {
+						const v = el.getAttribute(a);
+						if (!v || !dict[norm(v)]) return;
+						const o = attrOrig.get(el) || {};
+						if (!(a in o)) o[a] = v;
+						attrOrig.set(el, o);
+						el.setAttribute(a, dict[norm(v)]);
+					});
+				});
+			});
+			document.title = dict[enTitle] || enTitle;
+		};
+
+		const restore = () => {
+			textOrig.forEach((v, n) => (n.nodeValue = v));
+			attrOrig.forEach((o, el) => Object.entries(o).forEach(([a, v]) => el.setAttribute(a, v)));
+			textOrig.clear();
+			attrOrig.clear();
+			document.title = enTitle;
+		};
+
+		const loadDict = () => new Promise((resolve, reject) => {
+			if (window.AS_I18N_AR) return resolve(window.AS_I18N_AR);
+			const s = document.createElement("script");
+			s.src = "./js/i18n-ar.js";
+			s.onload = () => resolve(window.AS_I18N_AR || {});
+			s.onerror = reject;
+			document.head.appendChild(s);
+		});
+
+		const set = async (lang, save = true) => {
+			if (lang === "ar") {
+				try {
+					I18N.dict = await loadDict();
+				} catch (e) {
+					return toast("Couldn't load Arabic. Please try again.", true);
+				}
+			}
+			restore();
+			I18N.lang = lang;
+			if (lang === "ar") translate(I18N.dict);
+			scrambles.forEach((el) => {
+				el.textContent = t(el.dataset.en);
+				el.dataset.text = el.textContent;
+			});
+			root.setAttribute("lang", lang);
+			root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+			if (btn) {
+				btn.textContent = lang === "ar" ? "EN" : "ع";
+				btn.setAttribute("lang", lang === "ar" ? "en" : "ar");
+			}
+			if (save) {
+				try { localStorage.setItem("as-lang", lang); } catch (e) { /* ignore */ }
+			}
+			bus.dispatchEvent(new Event("lang"));
+		};
+
+		if (btn) btn.addEventListener("click", () => set(I18N.lang === "ar" ? "en" : "ar"));
+		APP.toggleLang = () => set(I18N.lang === "ar" ? "en" : "ar");
+		if (root.getAttribute("lang") === "ar") set("ar", false);
+	}
+
 	/* ---------------- Reveal on scroll ---------------- */
 	function reveals() {
 		const io = new IntersectionObserver(
@@ -200,7 +303,7 @@
 	/* ---------------- Text scramble ---------------- */
 	function scramble(el) {
 		if (reduced) return;
-		const final = el.dataset.text || el.textContent.trim();
+		const final = el.dataset.en ? t(el.dataset.en) : el.dataset.text || el.textContent.trim();
 		el.dataset.text = final;
 		const pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/\\_";
 		const q = [...final].map((ch, i) => {
@@ -246,7 +349,7 @@
 		}
 		let li = 0, ci = 0, del = false;
 		const step = () => {
-			const s = lines[li];
+			const s = t(lines[li]);
 			if (!del) {
 				ci++;
 				el.textContent = s.slice(0, ci);
@@ -284,7 +387,7 @@
 		setInterval(tick, 1000);
 	}
 
-	/* ---------------- Terminal ---------------- */
+	/* ---------------- Terminal (scripted intro, then interactive shell) ---------------- */
 	function terminal() {
 		const out = $("#term");
 		if (!out) return;
@@ -304,24 +407,18 @@
 			[["  \"open_to_work\"", "t-k"], [": ", "t-o"], ["true", "t-b"]],
 			[["}", "t-o"]],
 			[],
-			[P, ["", "t-c"]],
+			[["# this shell is live — type ", "t-o"], ["help", "t-k"], [" and press enter", "t-o"]],
 		];
 		const caret = document.createElement("i");
 		caret.className = "caret";
-
-		if (reduced) {
-			script.forEach((line, i) => {
-				line.forEach(([txt, cls]) => {
-					const s = document.createElement("span");
-					s.className = cls;
-					s.textContent = txt;
-					out.appendChild(s);
-				});
-				if (i < script.length - 1) out.appendChild(document.createTextNode("\n"));
-			});
-			out.appendChild(caret);
-			return;
-		}
+		const add = (txt, cls, before) => {
+			const s = document.createElement("span");
+			s.className = cls;
+			s.textContent = txt;
+			out.insertBefore(s, before || null);
+			return s;
+		};
+		const nl = (before) => out.insertBefore(document.createTextNode("\n"), before || null);
 
 		const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 		const run = async () => {
@@ -330,22 +427,189 @@
 				const line = script[i];
 				const isCmd = line[0] === P;
 				for (const [txt, cls] of line) {
-					const s = document.createElement("span");
-					s.className = cls;
-					out.insertBefore(s, caret);
-					if (isCmd && cls === "t-c") {
+					const s = add("", cls, caret);
+					if (isCmd && cls === "t-c" && !reduced) {
 						for (const ch of txt) {
 							s.textContent += ch;
 							await wait(45 + Math.random() * 55);
 						}
 					} else s.textContent = txt;
 				}
-				if (i < script.length - 1) {
-					out.insertBefore(document.createTextNode("\n"), caret);
-					await wait(isCmd ? 320 : 70);
-				}
+				nl(caret);
+				if (!reduced) await wait(isCmd ? 320 : 70);
 			}
+			caret.remove();
+			shell();
 		};
+
+		/* ----- interactive shell ----- */
+		function shell() {
+			const term = out.closest(".term");
+			term.classList.add("is-live");
+			const line = document.createElement("label");
+			line.className = "term__in";
+			line.innerHTML = `<span class="t-p">$ </span><input type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Terminal command" />`;
+			out.appendChild(line);
+			const input = line.querySelector("input");
+			const hist = [];
+			let hi = 0;
+
+			const titles = () => $$(".pcard").map((c) => c.querySelector(".pcard__title").textContent.trim());
+			const print = (rows) => {
+				rows.forEach((r) => {
+					(Array.isArray(r[0]) ? r : [r]).forEach(([t, c]) => add(t, c || "t-o", line));
+					nl(line);
+				});
+			};
+			const scrollEnd = () => (out.scrollTop = out.scrollHeight);
+			const go = (sel) => {
+				const t = $(sel);
+				if (t) t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+			};
+			const pad2 = (s, n) => (s + " ".repeat(n)).slice(0, n);
+
+			const CMDS = {
+				help: ["list commands", () => print([
+					["available commands:", "t-c"],
+					...Object.entries(CMDS).filter(([k]) => !HIDDEN.includes(k)).map(([k, [d]]) => [[`  ${pad2(k, 12)}`, "t-k"], [d, "t-o"]]),
+					["tip: ↑ ↓ for history, tab to complete", "t-o"],
+				])],
+				whoami: ["who is this", () => print([["Abdallah Shokrey — backend-focused software engineer, Cairo.", "t-c"]])],
+				stack: ["tech I use daily", () => print([
+					[["backend   ", "t-k"], ["PHP 8 · Laravel · Symfony · REST APIs", "t-s"]],
+					[["data      ", "t-k"], ["MySQL · PostgreSQL · Redis", "t-s"]],
+					[["messaging ", "t-k"], ["RabbitMQ · queues · event-driven design", "t-s"]],
+					[["delivery  ", "t-k"], ["Docker · Git · CI", "t-s"]],
+					[["frontend  ", "t-k"], ["React · Vue · TypeScript (when needed)", "t-s"]],
+				])],
+				projects: ["list selected work", () => {
+					print(titles().map((t, i) => [[`  ${String(i + 1).padStart(2, "0")}  `, "t-b"], [t, "t-c"]]));
+					print([["open one with: open <number>", "t-o"]]);
+				}],
+				open: ["open a project · open 3", (arg) => {
+					const cards = $$(".pcard");
+					let c = cards[parseInt(arg, 10) - 1];
+					if (!c && arg) c = cards.find((x) => x.querySelector(".pcard__title").textContent.toLowerCase().includes(arg.toLowerCase()));
+					if (!c) return print([["usage: open <number|name>   (see: projects)", "t-o"]]);
+					print([[`opening ${c.querySelector(".pcard__title").textContent.trim()}…`, "t-c"]]);
+					setTimeout(() => APP.openProject && APP.openProject(c), 250);
+				}],
+				cases: ["engineering case studies", () => {
+					go("#cases");
+					print([["→ jumping to case studies", "t-c"]]);
+				}],
+				experience: ["where I've worked", () => print([
+					[["2025 → now   ", "t-b"], ["The First Agency · Full Stack", "t-c"]],
+					[["2024 → 2025  ", "t-b"], ["Sportyano · Back-End", "t-c"]],
+					[["2024         ", "t-b"], ["On Call · Full Stack", "t-c"]],
+					[["2022 → 2024  ", "t-b"], ["Elevate · Full Stack", "t-c"]],
+				])],
+				lab: ["run the live system", () => {
+					go("#lab");
+					print([["→ booting the simulator", "t-c"]]);
+				}],
+				spike: ["send a traffic spike to the lab", () => {
+					go("#lab");
+					setTimeout(() => APP.spike && APP.spike(), 900);
+					print([["→ incoming traffic ×3.2", "t-b"]]);
+				}],
+				contact: ["ways to reach me", () => {
+					const mail = $("[data-copy]");
+					print([
+						[["email     ", "t-k"], [mail ? mail.dataset.copy : "—", "t-s"]],
+						[["whatsapp  ", "t-k"], ["type: whatsapp", "t-s"]],
+						[["call      ", "t-k"], ["type: book", "t-s"]],
+					]);
+				}],
+				email: ["copy my email", () => {
+					const mail = $("[data-copy]");
+					if (mail) APP.copy(mail.dataset.copy);
+					print([["email copied to clipboard ✓", "t-c"]]);
+				}],
+				whatsapp: ["chat on WhatsApp", () => {
+					const a = $('.social[aria-label="WhatsApp"]');
+					if (a) window.open(a.href, "_blank", "noopener");
+				}],
+				github: ["open my GitHub", () => {
+					const a = $('.social[aria-label="GitHub"]');
+					if (a) window.open(a.href, "_blank", "noopener");
+				}],
+				book: ["book a 15-min call", () => {
+					print([["→ opening the scheduler", "t-c"]]);
+					APP.book && APP.book();
+				}],
+				cv: ["download my CV", () => {
+					const a = $('a[href$=".pdf"][download]');
+					if (a) a.click();
+					print([["downloading CV.pdf…", "t-c"]]);
+				}],
+				hire: ["let's work together", () => {
+					go("#contact");
+					print([["great choice. → contact form", "t-c"]]);
+				}],
+				theme: ["toggle light / dark", () => {
+					APP.toggleTheme && APP.toggleTheme();
+					print([["theme switched", "t-c"]]);
+				}],
+				lang: ["switch English / العربية", () => APP.toggleLang && APP.toggleLang()],
+				clear: ["clear the screen", () => {
+					while (out.firstChild !== line) out.firstChild.remove();
+				}],
+				sudo: ["", () => print([["nice try. permission granted only after a call — type: book", "t-b"]])],
+				ls: ["", () => print([["about/  stack/  lab/  experience/  work/  cases/  contact/  CV.pdf", "t-k"]])],
+				date: ["", () => print([[new Date().toString(), "t-c"]])],
+				exit: ["", () => print([["there is no exit. only more features.", "t-o"]])],
+			};
+			const HIDDEN = ["sudo", "ls", "date", "exit"];
+
+			const exec = (raw) => {
+				const v = raw.trim();
+				add("$ ", "t-p", line);
+				add(v, "t-c", line);
+				nl(line);
+				if (!v) return;
+				hist.push(v);
+				hi = hist.length;
+				const [cmd, ...rest] = v.split(/\s+/);
+				const c = CMDS[cmd.toLowerCase()];
+				if (c) c[1](rest.join(" "));
+				else print([[[`command not found: ${cmd} — try `, "t-o"], ["help", "t-k"]]]);
+			};
+
+			input.addEventListener("keydown", (e) => {
+				if (e.key === "Enter") {
+					e.preventDefault();
+					exec(input.value);
+					input.value = "";
+					scrollEnd();
+				} else if (e.key === "ArrowUp") {
+					e.preventDefault();
+					if (hi > 0) input.value = hist[--hi];
+				} else if (e.key === "ArrowDown") {
+					e.preventDefault();
+					hi = Math.min(hist.length, hi + 1);
+					input.value = hist[hi] || "";
+				} else if (e.key === "Tab") {
+					e.preventDefault();
+					const v = input.value.toLowerCase();
+					const m = Object.keys(CMDS).filter((k) => k.startsWith(v));
+					if (m.length === 1) input.value = m[0] + " ";
+					else if (m.length > 1) {
+						add("$ ", "t-p", line);
+						add(input.value, "t-c", line);
+						nl(line);
+						print([[m.join("   "), "t-k"]]);
+						scrollEnd();
+					}
+				}
+				e.stopPropagation();
+			});
+			term.addEventListener("click", () => {
+				if (!getSelection().toString()) input.focus({ preventScroll: true });
+			});
+			APP.termFocus = () => input.focus({ preventScroll: true });
+		}
+
 		const io = new IntersectionObserver((en) => {
 			if (en[0].isIntersecting) {
 				io.disconnect();
@@ -440,7 +704,7 @@
 	/* ---------------- Scroll, nav, cockpit HUD, sectors ---------------- */
 	const SECTORS = [
 		["home", "Home"], ["about", "About"], ["services", "Services"], ["skills", "Stack"], ["lab", "Live lab"],
-		["experiences", "Experience"], ["work", "Work"], ["education", "Education"], ["contact", "Contact"],
+		["experiences", "Experience"], ["work", "Work"], ["cases", "Case studies"], ["education", "Education"], ["contact", "Contact"],
 	];
 
 	function scrollFx() {
@@ -473,7 +737,7 @@
 				requestAnimationFrame(update);
 			}
 		}, { passive: true });
-		update();
+		requestAnimationFrame(update);
 
 		// Timeline nodes
 		const io = new IntersectionObserver(
@@ -537,10 +801,10 @@
 				if (i < 0) return;
 				links.forEach((a) => a.classList.toggle("is-active", a.dataset.nav === id));
 				railLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.sector === id));
-				hudSector.textContent = `${pad(i)} · ${SECTORS[i][1]}`;
+				hudSector.textContent = `${pad(i)} · ${t(SECTORS[i][1])}`;
 				if (!seen.has(id) && gateDone && !reduced) {
 					seen.add(id);
-					sectorName.textContent = `${pad(i)} — ${SECTORS[i][1]}`;
+					sectorName.textContent = `${pad(i)} — ${t(SECTORS[i][1])}`;
 					sector.classList.add("is-on");
 					sweep.classList.remove("is-run");
 					void sweep.offsetWidth;
@@ -586,13 +850,13 @@
 	/* ---------------- Toast + copy ---------------- */
 	let toastTimer;
 	function toast(msg, err = false) {
-		const t = $("#toast");
-		t.innerHTML = `<i class="fa-solid ${err ? "fa-circle-exclamation" : "fa-circle-check"}"></i><span></span>`;
-		t.querySelector("span").textContent = msg;
-		t.classList.toggle("is-err", err);
-		t.classList.add("is-on");
+		const el = $("#toast");
+		el.innerHTML = `<i class="fa-solid ${err ? "fa-circle-exclamation" : "fa-circle-check"}"></i><span></span>`;
+		el.querySelector("span").textContent = t(msg);
+		el.classList.toggle("is-err", err);
+		el.classList.add("is-on");
 		clearTimeout(toastTimer);
-		toastTimer = setTimeout(() => t.classList.remove("is-on"), 2600);
+		toastTimer = setTimeout(() => el.classList.remove("is-on"), 2600);
 	}
 
 	async function copy(text) {
@@ -729,7 +993,7 @@
 				log(`status → ${label.toUpperCase()} · p95 ${Math.round(S.lat)}ms · errors ${S.err.toFixed(1)}%`, st === "ok" ? "ok" : st);
 				S.status = st;
 				statusEl.className = "sim__status is-" + st;
-				statusEl.querySelector("span").textContent = label;
+				statusEl.querySelector("span").textContent = t(label);
 			}
 		};
 
@@ -1158,7 +1422,7 @@
 		pauseBtn.addEventListener("click", () => {
 			paused = !paused;
 			pauseBtn.innerHTML = `<i class="fa-solid ${paused ? "fa-play" : "fa-pause"}"></i>`;
-			pauseBtn.setAttribute("aria-label", paused ? "Resume simulation" : "Pause simulation");
+			pauseBtn.setAttribute("aria-label", t(paused ? "Resume simulation" : "Pause simulation"));
 			log(paused ? "simulation paused" : "simulation resumed");
 		});
 		$("#simReset").addEventListener("click", () => {
@@ -1168,12 +1432,16 @@
 			syncRange();
 			reset();
 			statusEl.className = "sim__status is-ok";
-			statusEl.querySelector("span").textContent = "System nominal";
+			statusEl.querySelector("span").textContent = t("System nominal");
 			logEl.innerHTML = "";
 			log("simulation reset · 2 pods · 3 workers", "ok");
 		});
 
 		simApi.spike = spikeNow;
+		APP.spike = spikeNow;
+		bus.addEventListener("lang", () => {
+			statusEl.querySelector("span").textContent = t({ ok: "System nominal", warn: "Degraded", crit: "Critical" }[S.status]);
+		});
 
 		/* ----- lifecycle ----- */
 		reset();
@@ -1213,6 +1481,212 @@
 				start();
 			}
 		});
+	}
+
+	/* ---------------- Lab: the code behind each control ---------------- */
+	function codePanel() {
+		const view = $("#codeView");
+		if (!view) return;
+		const SAMPLES = {
+			cache: {
+				file: "app/Repositories/CarRepository.php",
+				why: "Reads go to Redis first; MySQL is only hit on a miss. Tagged keys let one write flush exactly the listings it touched — that's the hit rate you see in the lab.",
+				code: `<?php
+
+namespace App\\Repositories;
+
+use App\\Models\\Car;
+use Illuminate\\Support\\Facades\\Cache;
+
+final class CarRepository
+{
+    private const TTL = 600; // seconds
+
+    public function featured(string $locale): Collection
+    {
+        return Cache::tags(['cars', "locale:{$locale}"])
+            ->remember("cars:featured:{$locale}", self::TTL, fn () =>
+                Car::query()
+                    ->with(['brand:id,name', 'media'])
+                    ->where('is_featured', true)
+                    ->latest('published_at')
+                    ->limit(12)
+                    ->get()
+            );
+    }
+
+    public function forget(Car $car): void
+    {
+        // invalidate only what this car appears in
+        Cache::tags(["brand:{$car->brand_id}", 'cars'])->flush();
+    }
+}`,
+			},
+			queue: {
+				file: "app/Jobs/SyncOrderToErp.php",
+				why: "Slow side-effects leave the request path and go to RabbitMQ. Jobs are idempotent, retried with back-off, and never block the user — the queue depth in the lab.",
+				code: `<?php
+
+namespace App\\Jobs;
+
+use App\\Models\\Order;
+use App\\Services\\ErpClient;
+use Illuminate\\Bus\\Queueable;
+use Illuminate\\Contracts\\Queue\\ShouldQueue;
+use Illuminate\\Queue\\Middleware\\WithoutOverlapping;
+
+final class SyncOrderToErp implements ShouldQueue
+{
+    use Queueable;
+
+    public int $tries = 5;
+    public array $backoff = [5, 30, 120, 600];
+
+    public function __construct(public readonly int $orderId)
+    {
+        $this->onConnection('rabbitmq')->onQueue('erp');
+    }
+
+    public function middleware(): array
+    {
+        return [(new WithoutOverlapping($this->orderId))->expireAfter(60)];
+    }
+
+    public function handle(ErpClient $erp): void
+    {
+        $order = Order::with('items')->findOrFail($this->orderId);
+
+        if ($order->synced_at) {
+            return; // idempotent: safe to retry
+        }
+
+        $erp->pushOrder($order);
+        $order->forceFill(['synced_at' => now()])->save();
+    }
+}`,
+			},
+			scale: {
+				file: "config/horizon.php",
+				why: "Workers scale with queue pressure instead of a fixed count. When a worker dies the supervisor replaces it — the same recovery you trigger with “Kill a worker”.",
+				code: `<?php
+
+return [
+    'environments' => [
+        'production' => [
+            'supervisor-default' => [
+                'connection' => 'redis',
+                'queue' => ['high', 'default', 'erp'],
+                'balance' => 'auto',
+                'autoScalingStrategy' => 'time',
+                'minProcesses' => 2,
+                'maxProcesses' => 12,
+                'balanceMaxShift' => 1,
+                'balanceCooldown' => 3,
+                'tries' => 3,
+                'timeout' => 90,
+                'memory' => 256,
+            ],
+        ],
+    ],
+];`,
+			},
+			limit: {
+				file: "app/Providers/AppServiceProvider.php",
+				why: "Under a spike the API protects itself: per-user limits and a 429 with Retry-After instead of letting the database fall over — the dropped requests in the lab.",
+				code: `<?php
+
+namespace App\\Providers;
+
+use Illuminate\\Cache\\RateLimiting\\Limit;
+use Illuminate\\Http\\Request;
+use Illuminate\\Support\\Facades\\RateLimiter;
+use Illuminate\\Support\\ServiceProvider;
+
+final class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        RateLimiter::for('api', function (Request $request) {
+            $key = $request->user()?->id ?: $request->ip();
+
+            return [
+                Limit::perSecond(20)->by("burst:{$key}"),
+                Limit::perMinute(300)->by("steady:{$key}")
+                    ->response(fn (Request $r, array $headers) =>
+                        response()->json(['message' => 'Slow down'], 429, $headers)),
+            ];
+        });
+    }
+}`,
+			},
+		};
+
+		const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+		const KW = "return|function|fn|public|private|protected|final|class|const|use|namespace|new|if|else|foreach|as|array|int|string|void|bool|readonly|static|self|implements|extends|true|false|null";
+		const RX = new RegExp(
+			[
+				"(\\/\\/[^\\n]*)", // 1 comment
+				"('(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\")", // 2 string
+				"(\\$[A-Za-z_]\\w*)", // 3 variable
+				`\\b(${KW})\\b`, // 4 keyword
+				"\\b([A-Z][A-Za-z0-9_]*)\\b", // 5 class-like
+				"\\b(\\d+)\\b", // 6 number
+				"(<\\?php)", // 7 tag
+			].join("|"),
+			"g"
+		);
+		const highlight = (src) => {
+			let out = "", last = 0, m;
+			RX.lastIndex = 0;
+			while ((m = RX.exec(src))) {
+				out += esc(src.slice(last, m.index));
+				const cls = m[1] ? "c-com" : m[2] ? "c-str" : m[3] ? "c-var" : m[4] ? "c-kw" : m[5] ? "c-cls" : m[6] ? "c-num" : "c-kw";
+				out += `<span class="${cls}">${esc(m[0])}</span>`;
+				last = RX.lastIndex;
+			}
+			return out + esc(src.slice(last));
+		};
+		const lines = (html) => html.split("\n").map((l) => `<span class="ln">${l || " "}</span>`).join("");
+
+		const tabs = $$(".code__tab");
+		const file = $("#codeFile");
+		const why = $("#codeWhy");
+		let current = "";
+		const show = (key, flash) => {
+			if (key === current) return;
+			current = key;
+			const s = SAMPLES[key];
+			tabs.forEach((t) => {
+				const on = t.dataset.code === key;
+				t.classList.toggle("is-active", on);
+				t.setAttribute("aria-selected", String(on));
+			});
+			file.textContent = s.file;
+			why.textContent = t(s.why);
+			view.innerHTML = lines(highlight(s.code));
+			if (flash && !reduced) {
+				const p = $("#code");
+				p.classList.remove("is-ping");
+				void p.offsetWidth;
+				p.classList.add("is-ping");
+			}
+		};
+		tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.code)));
+		$("#codeCopy").addEventListener("click", () => copy(SAMPLES[current].code));
+		show("cache");
+		bus.addEventListener("lang", () => {
+			const k = current;
+			current = "";
+			show(k);
+		});
+
+		// follow what the visitor does in the simulator
+		const follow = { simCache: "cache", simKill: "queue", wPlus: "scale", wMinus: "scale", simAuto: "scale", simSpike: "limit" };
+		Object.entries(follow).forEach(([id, key]) => {
+			const el = document.getElementById(id);
+			if (el) el.addEventListener(el.type === "checkbox" ? "change" : "click", () => show(key, true));
+		});
+		APP.showCode = show;
 	}
 
 	/* ---------------- Projects: filters + viewer ---------------- */
@@ -1272,7 +1746,10 @@
 			const c = list[idx];
 			const apply = () => {
 				const src = c.querySelector(".pcard__media img");
-				img.src = src.currentSrc || src.src;
+				const full = c.dataset.full;
+				media.classList.toggle("is-full", !!full);
+				media.scrollTop = 0;
+				img.src = full || src.currentSrc || src.src;
 				img.alt = src.alt;
 				title.textContent = clean(c.querySelector(".pcard__title").textContent);
 				tag.textContent = clean(c.querySelector(".pcard__tag").textContent);
@@ -1312,9 +1789,9 @@
 			if (lastFocus) lastFocus.focus({ preventScroll: true });
 		};
 		viewerApi.open = open;
+		APP.openProject = open;
 
 		cards.forEach((c) => {
-			c.setAttribute("aria-label", "Open project: " + clean(c.querySelector(".pcard__title").textContent));
 			c.addEventListener("click", () => open(c));
 			c.addEventListener("keydown", (e) => {
 				if (e.key === "Enter" || e.key === " ") {
@@ -1352,6 +1829,376 @@
 			const dx = e.changedTouches[0].clientX - sx;
 			if (Math.abs(dx) > 50) fill(idx + (dx < 0 ? 1 : -1), true);
 			sx = null;
+		});
+	}
+
+	/* ---------------- Case studies reader ---------------- */
+	function cases() {
+		const v = $("#caseView");
+		if (!v) return;
+		const kicker = $("#caseKicker"), title = $("#caseTitle"), metric = $("#caseMetric");
+		const body = $("#caseBody"), stack = $("#caseStack"), links = $("#caseLinks");
+		let lastFocus = null;
+		const open = (c) => {
+			lastFocus = document.activeElement;
+			kicker.textContent = c.querySelector(".case__top span:last-child").textContent;
+			title.textContent = c.querySelector(".case__title").textContent;
+			metric.innerHTML = c.querySelector(".case__metric").innerHTML;
+			body.innerHTML = "";
+			body.appendChild(c.querySelector("template.case__body").content.cloneNode(true));
+			stack.innerHTML = c.querySelector(".case__stack").innerHTML;
+			links.innerHTML = "";
+			(c.dataset.projects || "").split("|").filter(Boolean).forEach((name) => {
+				const card = $$(".pcard").find((p) => p.querySelector(".pcard__title").textContent.trim() === name);
+				if (!card) return;
+				const b = document.createElement("button");
+				b.type = "button";
+				b.className = "caseview__link";
+				b.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square"></i> <span></span>`;
+				b.querySelector("span").textContent = card.querySelector(".pcard__title").textContent.trim();
+				b.addEventListener("click", () => {
+					close(false);
+					setTimeout(() => APP.openProject && APP.openProject(card), 200);
+				});
+				links.appendChild(b);
+			});
+			v.classList.add("is-open");
+			v.setAttribute("aria-hidden", "false");
+			document.body.classList.add("is-locked");
+			$(".caseview__panel", v).scrollTop = 0;
+			setTimeout(() => $(".vbtn[data-close]", v).focus(), 60);
+		};
+		const close = (restore = true) => {
+			v.classList.add("is-closing");
+			v.classList.remove("is-open");
+			v.setAttribute("aria-hidden", "true");
+			document.body.classList.remove("is-locked");
+			if (restore && lastFocus) lastFocus.focus({ preventScroll: true });
+		};
+		$$(".case").forEach((c) => {
+			c.addEventListener("click", () => open(c));
+			c.addEventListener("keydown", (e) => {
+				if (e.key === "Enter" || e.key === " ") {
+					e.preventDefault();
+					open(c);
+				}
+			});
+		});
+		$$("[data-close]", v).forEach((b) => b.addEventListener("click", () => close()));
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && v.classList.contains("is-open")) close();
+		});
+		APP.openCase = (i) => {
+			const c = $$(".case")[i];
+			if (c) open(c);
+		};
+	}
+
+	/* ---------------- Live GitHub activity ---------------- */
+	function github() {
+		const box = $("#gh");
+		if (!box || !window.fetch) return;
+		const user = (($("#ghUser") || {}).href || "").split("/").filter(Boolean).pop();
+		if (!user) return;
+		const KEY = "as-gh-" + user;
+		const TTL = 60 * 60 * 1000;
+
+		const load = async () => {
+			try {
+				const c = JSON.parse(sessionStorage.getItem(KEY) || "null");
+				if (c && Date.now() - c.t < TTL) return c.d;
+			} catch (e) { /* ignore */ }
+			const [contrib, repos] = await Promise.all([
+				fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`).then((r) => (r.ok ? r.json() : null)),
+				fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=12`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+			]);
+			if (!contrib || !contrib.contributions) throw new Error("no data");
+			const d = { contrib, repos: Array.isArray(repos) ? repos : [] };
+			try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d })); } catch (e) { /* ignore */ }
+			return d;
+		};
+
+		const ago = (iso) => {
+			const sec = (Date.now() - new Date(iso)) / 1000;
+			const U = [["year", "سنة", 31536000], ["month", "شهر", 2592000], ["week", "أسبوع", 604800], ["day", "يوم", 86400], ["hour", "ساعة", 3600], ["minute", "دقيقة", 60]];
+			for (const [en, ar, v] of U) if (sec >= v) {
+				const k = Math.floor(sec / v);
+				return I18N.lang === "ar" ? `آخر تحديث منذ ${k} ${ar}` : `pushed ${k} ${en}${k > 1 ? "s" : ""} ago`;
+			}
+			return I18N.lang === "ar" ? "آخر تحديث الآن" : "pushed just now";
+		};
+		const LANG = { PHP: "#8b93d6", TypeScript: "#3a8ee6", JavaScript: "#e9c84a", HTML: "#e4704e", Vue: "#41b883", CSS: "#7a5bd6", Blade: "#f05340" };
+
+		const render = ({ contrib, repos }) => {
+			const days = contrib.contributions;
+			const total = contrib.total && (contrib.total.lastYear ?? Object.values(contrib.total)[0]);
+			$("#ghTotal").textContent = (total ?? days.reduce((a, b) => a + b.count, 0)).toLocaleString("en-US");
+
+			let streak = 0, run = 0, active = 0, best = 0;
+			days.forEach((d) => {
+				if (d.count > 0) {
+					active++;
+					run++;
+					streak = Math.max(streak, run);
+				} else run = 0;
+				best = Math.max(best, d.count);
+			});
+			$("#ghStreak").textContent = streak;
+			$("#ghActive").textContent = active;
+			$("#ghBest").textContent = best;
+
+			// calendar: columns are weeks starting on Sunday
+			const grid = $("#ghGrid");
+			grid.innerHTML = "";
+			const first = new Date(days[0].date + "T00:00:00");
+			for (let i = 0; i < first.getDay(); i++) grid.appendChild(document.createElement("i")).className = "is-empty";
+			days.forEach((d, i) => {
+				const c = document.createElement("i");
+				c.dataset.l = d.level;
+				c.title = `${d.count} contribution${d.count === 1 ? "" : "s"} · ${new Date(d.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`;
+				c.style.setProperty("--i", Math.floor(i / 7));
+				grid.appendChild(c);
+			});
+
+			requestAnimationFrame(() => (grid.scrollLeft = grid.scrollWidth));
+			const list = $("#ghRepos");
+			list.innerHTML = "";
+			repos.filter((r) => !r.fork && r.name.toLowerCase() !== user.toLowerCase()).slice(0, 4).forEach((r) => {
+				const a = document.createElement("a");
+				a.className = "gh__repo";
+				a.href = r.html_url;
+				a.target = "_blank";
+				a.rel = "noopener";
+				a.innerHTML = `<span class="gh__rname"><i class="fa-regular fa-folder"></i><b></b></span><span class="gh__rdesc"></span><span class="gh__rmeta mono">${r.language ? `<i style="--c:${LANG[r.language] || "#8c91a7"}"></i>${r.language} · ` : ""}${ago(r.pushed_at)}</span>`;
+				a.querySelector("b").textContent = r.name;
+				if (r.description) a.querySelector(".gh__rdesc").textContent = r.description;
+				else a.querySelector(".gh__rdesc").remove();
+				list.appendChild(a);
+			});
+			box.hidden = false;
+			requestAnimationFrame(() => box.classList.add("is-ready"));
+		};
+
+		const io = new IntersectionObserver((en) => {
+			if (!en[0].isIntersecting) return;
+			io.disconnect();
+			load().then((d) => {
+				render(d);
+				bus.addEventListener("lang", () => render(d));
+			}).catch(() => box.remove());
+		}, { rootMargin: "600px 0px" });
+		io.observe(box.parentElement);
+	}
+
+	/* ---------------- Book a call ---------------- */
+	function booking() {
+		const v = $("#book");
+		if (!v) return;
+		const form = $("#bookForm");
+		const daysEl = $("#bookDays"), slotsEl = $("#bookSlots"), summary = $("#bookSummary");
+		const TZ = "Africa/Cairo";
+		const HOURS = [11, 12, 13, 14, 15, 16, 17, 18, 19]; // Cairo working hours
+		const localTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ""; } })();
+		const sameTz = !localTz || localTz === TZ;
+		const tzLabel = () => ($("#bookTz").textContent = sameTz ? t("· Cairo time") : I18N.lang === "ar" ? `· بتوقيتك (${localTz.replace(/_/g, " ")})` : `· your time (${localTz.replace(/_/g, " ")})`);
+		const cairoWord = () => (I18N.lang === "ar" ? "القاهرة" : "Cairo");
+
+		// UTC offset (minutes) of a time zone at a given instant
+		const offsetOf = (date, tz) => {
+			const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(date);
+			const g = (t) => +p.find((x) => x.type === t).value;
+			return (Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute")) - date.getTime()) / 60000;
+		};
+		// the instant that is `hour`:00 on a Cairo calendar day
+		const cairoInstant = (y, m, d, hour) => {
+			const guess = new Date(Date.UTC(y, m, d, hour));
+			return new Date(guess.getTime() - offsetOf(guess, TZ) * 60000);
+		};
+		const fmtDay = (dt, opt, loc = "en-GB") => dt.toLocaleDateString(loc, { timeZone: TZ, ...opt });
+		const fmtTime = (dt, tz) => dt.toLocaleTimeString(LOC(), { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+		let day = null, slot = null;
+
+		const buildDays = () => {
+			daysEl.innerHTML = "";
+			const now = new Date();
+			const list = [];
+			for (let i = 0; list.length < 8 && i < 14; i++) {
+				const d = new Date(now.getTime() + i * 86400000);
+				const wd = fmtDay(d, { weekday: "short" });
+				if (wd === "Fri") continue; // weekend
+				const [dd, mm, yy] = fmtDay(d, { day: "2-digit", month: "2-digit", year: "numeric" }).split("/").map(Number);
+				list.push({ y: yy, m: mm - 1, d: dd, wd: fmtDay(d, { weekday: "short" }, LOC()), mon: fmtDay(d, { month: "short" }, LOC()), today: i === 0 });
+			}
+			list.forEach((o) => {
+				const hasSlot = HOURS.some((h) => cairoInstant(o.y, o.m, o.d, h).getTime() > Date.now() + 2 * 3600000);
+				const b = document.createElement("button");
+				b.type = "button";
+				b.className = "book__day";
+				b.setAttribute("role", "radio");
+				b.setAttribute("aria-checked", "false");
+				b.disabled = !hasSlot;
+				b.innerHTML = `<small>${o.today ? t("Today") : o.wd}</small><b>${o.d}</b><span>${o.mon}</span>`;
+				b.addEventListener("click", () => {
+					day = o;
+					slot = null;
+					$$(".book__day", daysEl).forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+					buildSlots();
+					update();
+				});
+				daysEl.appendChild(b);
+			});
+			const first = $(".book__day:not(:disabled)", daysEl);
+			if (first) first.click();
+		};
+
+		const buildSlots = () => {
+			slotsEl.innerHTML = "";
+			if (!day) return;
+			HOURS.forEach((h) => {
+				const at = cairoInstant(day.y, day.m, day.d, h);
+				const b = document.createElement("button");
+				b.type = "button";
+				b.className = "book__slot";
+				b.setAttribute("role", "radio");
+				b.setAttribute("aria-checked", "false");
+				b.disabled = at.getTime() < Date.now() + 2 * 3600000;
+				b.innerHTML = `<b>${fmtTime(at, localTz || TZ)}</b>${sameTz ? "" : `<small>${cairoWord()} ${fmtTime(at, TZ)}</small>`}`;
+				b.addEventListener("click", () => {
+					slot = at;
+					$$(".book__slot", slotsEl).forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+					update();
+				});
+				slotsEl.appendChild(b);
+			});
+		};
+
+		const when = () => {
+			if (!slot) return "";
+			const local = slot.toLocaleString(LOC(), { timeZone: localTz || TZ, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+			return sameTz ? `${local} (${cairoWord()})` : `${local} (${localTz}) · ${fmtTime(slot, TZ)} ${cairoWord()}`;
+		};
+		const update = () => {
+			summary.textContent = slot ? `${I18N.lang === "ar" ? "←" : "→"} ${when()}` : t("Pick a day and a time.");
+			summary.classList.toggle("is-set", !!slot);
+		};
+
+		const valid = () => {
+			if (!slot) {
+				APP.toast("Pick a time first.", true);
+				return false;
+			}
+			const n = $("#bookName"), e = $("#bookEmail");
+			if (!n.value.trim()) { n.focus(); APP.toast("Add your name.", true); return false; }
+			if (!e.checkValidity() || !e.value.trim()) { e.focus(); APP.toast("Add a valid email.", true); return false; }
+			return true;
+		};
+		const message = () => {
+			const topic = $("#bookTopic").value.trim();
+			return `Hi Abdallah, I'd like to book a 15-min call.\n\nWhen: ${when()}\nName: ${$("#bookName").value.trim()}\nEmail: ${$("#bookEmail").value.trim()}${topic ? `\nTopic: ${topic}` : ""}`;
+		};
+
+		$("#bookWa").addEventListener("click", () => {
+			if (!valid()) return;
+			const wa = $('.social[aria-label="WhatsApp"]');
+			const num = wa ? (wa.href.match(/wa\.me\/(\d+)/) || [])[1] : "";
+			window.open(`https://wa.me/${num}?text=${encodeURIComponent(message())}`, "_blank", "noopener");
+		});
+
+		form.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			if (!valid()) return;
+			const contact = $("#contactForm");
+			const key = contact && contact.querySelector('[name="access_key"]');
+			const btn = $("#bookMail");
+			const label = $(".btn__label", btn);
+			btn.disabled = true;
+			label.textContent = t("Sending…");
+			try {
+				const res = await fetch(contact.action, {
+					method: "POST",
+					headers: { "Content-Type": "application/json", Accept: "application/json" },
+					body: JSON.stringify({
+						access_key: key ? key.value : "",
+						from_name: "Portfolio · Call booking",
+						subject: `Call request — ${when()}`,
+						name: $("#bookName").value.trim(),
+						email: $("#bookEmail").value.trim(),
+						message: message(),
+					}),
+				});
+				const data = await res.json().catch(() => ({}));
+				if (!res.ok || data.success === false) throw new Error("failed");
+				APP.toast("Request sent — you'll get a confirmation by email.");
+				close();
+				form.reset();
+			} catch (err) {
+				APP.toast("Couldn't send. Try the WhatsApp button instead.", true);
+			} finally {
+				btn.disabled = false;
+				label.textContent = t("Send request by email");
+			}
+		});
+
+		let lastFocus = null;
+		const open = () => {
+			lastFocus = document.activeElement;
+			tzLabel();
+			buildDays();
+			v.classList.add("is-open");
+			v.setAttribute("aria-hidden", "false");
+			document.body.classList.add("is-locked");
+			setTimeout(() => { const d = $(".book__day[aria-checked='true']", daysEl); if (d) d.focus(); }, 80);
+		};
+		const close = () => {
+			v.classList.remove("is-open");
+			v.setAttribute("aria-hidden", "true");
+			document.body.classList.remove("is-locked");
+			if (lastFocus) lastFocus.focus({ preventScroll: true });
+		};
+		$$("[data-book]").forEach((b) => b.addEventListener("click", open));
+		$$("[data-close]", v).forEach((b) => b.addEventListener("click", close));
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && v.classList.contains("is-open")) close();
+		});
+		APP.book = open;
+	}
+
+	/* ---------------- Project cards: scroll through the whole site on hover ---------------- */
+	function scrollPreviews() {
+		if (!finePointer || reduced) return;
+		$$(".pcard[data-full]").forEach((card) => {
+			const media = $(".pcard__media", card);
+			let full = null, on = false;
+			const run = () => {
+				if (!on || !full || !full.complete) return;
+				const dist = full.offsetHeight - media.offsetHeight;
+				if (dist <= 0) return;
+				full.style.transition = `transform ${(dist / 170).toFixed(1)}s linear 0.5s`;
+				full.style.transform = `translateY(${-dist}px)`;
+			};
+			card.addEventListener("pointerenter", () => {
+				on = true;
+				if (!full) {
+					full = document.createElement("img");
+					full.className = "pcard__full";
+					full.alt = "";
+					full.decoding = "async";
+					full.addEventListener("load", run);
+					full.src = card.dataset.full;
+					media.appendChild(full);
+				}
+				card.classList.add("is-scrolling");
+				run();
+			});
+			card.addEventListener("pointerleave", () => {
+				on = false;
+				card.classList.remove("is-scrolling");
+				if (full) {
+					full.style.transition = "transform 0.8s var(--ease)";
+					full.style.transform = "translateY(0)";
+				}
+			});
 		});
 	}
 
@@ -1415,15 +2262,19 @@
 					setTimeout(() => simApi.spike && simApi.spike(), 900);
 				},
 			},
+			{ g: "Simulation", l: "Show the code", i: "fa-code", k: "laravel redis queue horizon", run: go("#code") },
 			{ g: "Simulation", l: "Toggle light / dark mode", i: "fa-circle-half-stroke", k: "theme", run: () => themeCtl.toggle() },
+			{ g: "Simulation", l: "Switch to العربية / English", i: "fa-language", k: "arabic language lang rtl", run: () => APP.toggleLang && APP.toggleLang() },
 			{ g: "Navigate", l: "Home", i: "fa-house", run: go("#home") },
 			{ g: "Navigate", l: "About", i: "fa-user", run: go("#about") },
 			{ g: "Navigate", l: "Services", i: "fa-server", run: go("#services") },
 			{ g: "Navigate", l: "Tech stack", i: "fa-layer-group", k: "skills", run: go("#skills") },
 			{ g: "Navigate", l: "Experience", i: "fa-timeline", run: go("#experiences") },
 			{ g: "Navigate", l: "Work", i: "fa-briefcase", k: "projects portfolio", run: go("#work") },
+			{ g: "Navigate", l: "Case studies", i: "fa-book-open", k: "case study", run: go("#cases") },
 			{ g: "Navigate", l: "Education", i: "fa-graduation-cap", run: go("#education") },
 			{ g: "Navigate", l: "Contact", i: "fa-paper-plane", run: go("#contact") },
+			{ g: "Actions", l: "Book a call", i: "fa-calendar-check", k: "meeting schedule calendly", run: () => APP.book && APP.book() },
 			{ g: "Actions", l: "Copy email address", i: "fa-copy", k: "mail", run: () => copyBtn && copy(copyBtn.dataset.copy) },
 			{
 				g: "Actions", l: "Download CV", i: "fa-file-arrow-down", k: "resume pdf", run: () => {
@@ -1483,14 +2334,14 @@
 		const render = () => {
 			const q = input.value.trim().toLowerCase();
 			shown = cmds
-				.map((c) => ({ c, s: score(q, `${c.l} ${c.k || ""} ${c.g}`) }))
+				.map((c) => ({ c, s: score(q, `${c.l} ${t(c.l)} ${c.k || ""} ${c.g}`) }))
 				.filter((x) => x.s > 0)
 				.sort((a, b) => (q ? b.s - a.s : ORDER.indexOf(a.c.g) - ORDER.indexOf(b.c.g)))
 				.map((x) => x.c);
 			sel = Math.min(sel, Math.max(0, shown.length - 1));
 			list.innerHTML = "";
 			if (!shown.length) {
-				list.innerHTML = `<li class="palette__empty">No results. Try “lab”, “cv” or a project name.</li>`;
+				list.innerHTML = `<li class="palette__empty">${t("No results. Try “lab”, “cv” or a project name.")}</li>`;
 				return;
 			}
 			let lastG = "";
@@ -1498,7 +2349,7 @@
 				if (!q && c.g !== lastG) {
 					const h = document.createElement("li");
 					h.className = "palette__grp";
-					h.textContent = c.g;
+					h.textContent = t(c.g);
 					h.setAttribute("role", "presentation");
 					list.appendChild(h);
 					lastG = c.g;
@@ -1507,9 +2358,9 @@
 				li.className = "palette__item" + (i === sel ? " is-sel" : "");
 				li.setAttribute("role", "option");
 				li.setAttribute("aria-selected", String(i === sel));
-				const hint = c.hint || (q ? c.g.toLowerCase() : "");
+				const hint = c.hint ? t(c.hint) : q ? t(c.g) : "";
 				li.innerHTML = `<i class="fa-solid ${c.i}"></i><span></span>${hint ? `<small>${hint}</small>` : ""}`;
-				li.querySelector("span").textContent = c.l;
+				li.querySelector("span").textContent = t(c.l);
 				li.addEventListener("pointermove", () => {
 					if (sel !== i) {
 						sel = i;
@@ -1597,7 +2448,7 @@
 		f.addEventListener("submit", async (e) => {
 			e.preventDefault();
 			btn.classList.add("is-loading");
-			label.textContent = "Transmitting…";
+			label.textContent = t("Transmitting…");
 			try {
 				const res = await fetch(f.action, {
 					method: "POST",
@@ -1612,7 +2463,7 @@
 				toast("Couldn't send. Please reach out by email instead.", true);
 			} finally {
 				btn.classList.remove("is-loading");
-				label.textContent = "Send message";
+				label.textContent = t("Send message");
 			}
 		});
 	}
@@ -1623,23 +2474,31 @@
 		if (y) y.textContent = new Date().getFullYear();
 
 		const themeCtl = theme();
+		APP.toggleTheme = themeCtl.toggle;
+		APP.copy = copy;
+		APP.toast = toast;
 		marquees();
-		clock();
+		i18n();
 		menu();
-		scrollFx();
-		pointerFx();
-		counters();
-		terminal();
-		copyButtons();
-		projects();
-		archivePreview();
-		palette(themeCtl);
-		form();
 
-		gate().then(() => {
+		// The rest is set up in small idle chunks while the intro plays, so no single
+		// long task blocks the main thread on load.
+		const idle = window.requestIdleCallback || ((fn) => setTimeout(() => fn({ timeRemaining: () => 8 }), 1));
+		const rest = [clock, scrollFx, pointerFx, counters, terminal, copyButtons, projects, archivePreview, cases, github, scrollPreviews, booking, () => palette(themeCtl), form];
+		const setup = new Promise((done) => {
+			const step = (d) => {
+				do rest.shift()();
+				while (rest.length && d.timeRemaining() > 6);
+				rest.length ? idle(step, { timeout: 120 }) : done();
+			};
+			idle(step, { timeout: 120 });
+		});
+
+		Promise.all([gate(), setup]).then(() => {
 			reveals();
 			typed();
 			sim();
+			codePanel();
 		});
 	});
 })();
