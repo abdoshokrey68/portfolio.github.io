@@ -77,11 +77,6 @@
 				toggle(r.left + r.width / 2, r.top + r.height / 2);
 			});
 		}
-		matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
-			let saved = null;
-			try { saved = localStorage.getItem("as-theme"); } catch (er) { /* ignore */ }
-			if (!saved) apply(e.matches ? "light" : "dark");
-		});
 		sync();
 		return { toggle: () => toggle(innerWidth - 60, 40) };
 	}
@@ -92,7 +87,6 @@
 			const g = $("#gate");
 			const finish = () => {
 				gateDone = true;
-				try { sessionStorage.setItem("as-booted", "1"); } catch (e) { /* ignore */ }
 				resolve();
 			};
 			if (!g || root.classList.contains("booted") || reduced) {
@@ -105,7 +99,7 @@
 			const lines = [
 				"initializing physics engine",
 				"loading sectors · 08",
-				"mounting /projects · 28 entries",
+				"mounting /projects · 29 entries",
 				"linking php · laravel · rabbitmq · redis",
 				"calibrating optics",
 			];
@@ -1447,7 +1441,6 @@
 			{ g: "Actions", l: "Hire on Upwork", i: "fa-handshake", k: "freelance", run: ext(linkOf(".social--wide")) },
 			{
 				g: "Actions", l: "Replay the intro", i: "fa-rocket", k: "gate simulation", run: () => {
-					try { sessionStorage.removeItem("as-booted"); } catch (e) { /* ignore */ }
 					location.reload();
 				},
 			},
