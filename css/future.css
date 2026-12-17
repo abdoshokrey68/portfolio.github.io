@@ -5337,3 +5337,20 @@ main > section:not(#home),
 .caseview__panel li > ul {
 	margin-top: 10px;
 }
+
+/* Takes a full row in the two-column layout so the grid has no gap */
+@media (min-width: 601px) and (max-width: 860px) {
+	.bento:not(.is-filtered) .pcard--fill {
+		grid-column: span 2;
+		aspect-ratio: 16 / 9;
+	}
+}
+
+/* The photo is already a night shot, so it needs less dimming than the others */
+.pcard--night .pcard__media img {
+	object-position: 50% 12%;
+}
+
+.pcard--night:not(:hover) .pcard__media img {
+	filter: none;
+}

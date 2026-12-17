@@ -247,6 +247,10 @@ window.AS_I18N_AR = {
 		"علامة واحدة، من المتسوق إلى المورّد",
 	"A consumer store, a B2B network for vendors, and the CRM and operations portal the team runs it all with.":
 		"متجر للمستهلكين، وشبكة B2B للتجار، ومعهما نظام CRM وبوابة عمليات يدير بها الفريق كل شيء.",
+	"Corporate Website": "موقع شركة",
+	"Marketplace": "سوق إلكتروني",
+	"Website for a Saudi fuel station company, covering its services, commercial partnerships, a map-based station finder and a news center.": "موقع لشركة محطات وقود سعودية، يعرض خدماتها وفرص الشراكة التجارية، مع خريطة للبحث عن المحطات ومركز إعلامي.",
+	"Auto parts marketplace for cars, trucks and heavy equipment. Buyers find the right part by vehicle model or part number.": "سوق إلكتروني لقطع غيار السيارات والشاحنات والمعدات الثقيلة. يصل المشتري إلى القطعة المناسبة بموديل المركبة أو رقم القطعة.",
 	"B2B Platform": "منصة B2B",
 	"B2B Network": "شبكة B2B",
 	"The B2B side of Bishyaka: vendors buy wholesale in the B2B Hub, open their own branded store and run it from a vendor dashboard, with a super admin dashboard over the whole network.": "جانب الـ B2B من Bishyaka: يشتري التجار بالجملة من B2B Hub، ويفتحون متجراً بعلامتهم الخاصة ويديرونه من لوحة تحكم التاجر، مع لوحة مشرف عام تشرف على الشبكة كلها.",
