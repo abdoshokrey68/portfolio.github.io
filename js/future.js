@@ -98,6 +98,7 @@
 				return finish();
 			}
 			document.body.classList.add("is-locked");
+			try { localStorage.setItem("as-intro", "1"); } catch (e) { /* ignore */ }
 
 			// Boot lines
 			const lines = [

@@ -81,12 +81,14 @@
 			var l = null, q = /[?&]lang=(ar|en)\b/.exec(location.search);
 			try { l = q ? q[1] : localStorage.getItem('as-lang'); } catch (e) { }
 			if (l === 'ar') { d.setAttribute('lang', 'ar'); d.setAttribute('dir', 'rtl'); }
+			// The intro plays once; it comes back only after the site data is cleared.
+			try { if (localStorage.getItem('as-intro')) d.classList.add('booted'); } catch (e) { }
 		})();
 	</script>
 </head>
 
 <body>
-	<!-- Simulation gate (first visit per session) -->
+	<!-- Simulation gate (first visit only, until site data is cleared) -->
 	<div class="gate" id="gate">
 		<div class="gate__vignette" aria-hidden="true"></div>
 		<div class="gate__ui">
