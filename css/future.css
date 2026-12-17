@@ -2645,6 +2645,26 @@ main,
 	aspect-ratio: auto;
 }
 
+.pcard--banner {
+	grid-column: 1 / -1;
+	aspect-ratio: 16 / 6;
+}
+
+.pcard--banner .pcard__media img {
+	object-position: 50% 0;
+}
+
+.pcard--banner .pcard__title {
+	font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+}
+
+.pcard--banner .pcard__desc {
+	max-width: 92ch;
+	max-height: 3.4em;
+	opacity: 1;
+	margin-top: 8px;
+}
+
 .bento.is-filtered .pcard {
 	grid-column: auto;
 	grid-row: auto;
@@ -5294,4 +5314,26 @@ main > section:not(#home),
 .foot {
 	content-visibility: auto;
 	contain-intrinsic-size: auto 900px;
+}
+
+@media (max-width: 860px) {
+	.pcard--banner {
+		aspect-ratio: 16 / 9;
+	}
+}
+
+@media (max-width: 600px) {
+	.pcard--banner {
+		aspect-ratio: 4 / 3.4;
+	}
+
+	.pcard--banner .pcard__desc {
+		-webkit-line-clamp: 4;
+		max-height: 6.6em;
+	}
+}
+
+/* Nested list inside a case study */
+.caseview__panel li > ul {
+	margin-top: 10px;
 }

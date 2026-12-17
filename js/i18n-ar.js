@@ -243,23 +243,38 @@ window.AS_I18N_AR = {
 	"The platform went live and serves around 50,000 users. My work ahead of launch was recognized with a Certificate of Appreciation.":
 		"انطلقت المنصة وتخدم نحو 50,000 مستخدم، وحصلت على شهادة تقدير عن عملي قبل الإطلاق.",
 	"Bishyaka · Product ecosystem": "Bishyaka · منظومة منتجات",
-	"One brand, three connected products": "علامة واحدة، وثلاثة منتجات مترابطة",
-	"A fashion storefront on web and mobile, plus the internal CRM and operations portal the team runs it with.":
-		"متجر أزياء على الويب والموبايل، ومعه نظام CRM وبوابة عمليات داخلية يدير بها الفريق العمل.",
+	"One brand, from shopper to supplier":
+		"علامة واحدة، من المتسوق إلى المورّد",
+	"A consumer store, a B2B network for vendors, and the CRM and operations portal the team runs it all with.":
+		"متجر للمستهلكين، وشبكة B2B للتجار، ومعهما نظام CRM وبوابة عمليات يدير بها الفريق كل شيء.",
+	"B2B Platform": "منصة B2B",
+	"B2B Network": "شبكة B2B",
+	"The B2B side of Bishyaka: vendors buy wholesale in the B2B Hub, open their own branded store and run it from a vendor dashboard, with a super admin dashboard over the whole network.": "جانب الـ B2B من Bishyaka: يشتري التجار بالجملة من B2B Hub، ويفتحون متجراً بعلامتهم الخاصة ويديرونه من لوحة تحكم التاجر، مع لوحة مشرف عام تشرف على الشبكة كلها.",
+	"— one B2B system at bishyaka.net, made of five parts:": "— نظام B2B واحد على bishyaka.net، من خمسة أجزاء:",
+	"Landing page": "صفحة الهبوط",
+	"— explains the network and signs vendors up.": "— تشرح الشبكة وتسجّل التجار.",
+	"Vendor Hub": "Vendor Hub",
+	"— where vendors buy wholesale from Bishyaka.": "— حيث يشتري التجار بالجملة من Bishyaka.",
+	"Vendor Market": "Vendor Market",
+	"— gives each vendor a branded online store.": "— يمنح كل تاجر متجراً إلكترونياً بعلامته الخاصة.",
+	"Vendor dashboard": "لوحة تحكم التاجر",
+	"— where vendors manage their business.": "— حيث يدير التجار أعمالهم.",
+	"Super admin dashboard": "لوحة المشرف العام",
+	"— where the Bishyaka team oversees the whole network.": "— حيث يشرف فريق Bishyaka على الشبكة كلها.",
 	"products in one ecosystem": "منتجات في منظومة واحدة",
 	"E-commerce": "تجارة إلكترونية",
 	"Operations": "العمليات",
-	"Bishyaka is an online fashion platform for clothing, beauty and styling products, with a full e-commerce experience on the web and in a mobile app.":
-		"Bishyaka منصة أزياء إلكترونية للملابس ومنتجات التجميل والتنسيق، بتجربة تسوق متكاملة على الويب وفي تطبيق الموبايل.",
-	"Selling online is only half of the business. The team also needed to follow each customer from first order to repeat purchase, and to manage fulfilment without spreadsheets and scattered tools.":
-		"البيع أونلاين نصف القصة فقط. احتاج الفريق أيضاً لمتابعة كل عميل من أول طلب حتى الشراء المتكرر، وإدارة التجهيز والشحن بدون جداول وأدوات متفرقة.",
+	"Bishyaka is a fashion and beauty business with two sides. Bishyaka.com sells to shoppers on the web and in a mobile app, and Bishyaka.net is the B2B network that connects Bishyaka with vendors and companies.":
+		"Bishyaka منظومة للأزياء والتجميل لها جانبان: Bishyaka.com يبيع للمتسوقين على الويب وفي تطبيق الموبايل، وBishyaka.net شبكة B2B تربط Bishyaka بالتجار والشركات.",
+	"Selling online is only part of the business. Vendors needed a way to buy wholesale and sell under their own brand, and the team needed to follow each customer, manage fulfilment and oversee every vendor without spreadsheets and scattered tools.":
+		"البيع أونلاين جزء واحد من العمل. احتاج التجار إلى طريقة للشراء بالجملة والبيع بعلامتهم الخاصة، واحتاج الفريق إلى متابعة كل عميل وإدارة التجهيز والإشراف على كل تاجر بدون جداول وأدوات متفرقة.",
 	"What I built": "ما الذي بنيته",
 	"Storefront": "المتجر",
 	"— the customer-facing e-commerce experience on web and mobile.": "— تجربة التسوق للعملاء على الويب والموبايل.",
 	"— tracks the customer lifecycle, order conversion and retention.": "— يتتبع رحلة العميل وتحويل الطلبات والاحتفاظ بالعملاء.",
 	"— brings every fulfilment and operations task into one place.": "— يجمع كل مهام التجهيز والتشغيل في مكان واحد.",
-	"Customers shop on web and mobile, while the internal team works from two purpose-built dashboards instead of disconnected tools.":
-		"يتسوق العملاء عبر الويب والموبايل، بينما يعمل الفريق الداخلي من لوحتي تحكم مصممتين خصيصاً بدلاً من أدوات منفصلة.",
+	"Shoppers, vendors and the internal team each get a product built for their job. On Bishyaka Network, a vendor can buy stock, open a store and manage it all in one system.":
+		"المتسوقون والتجار والفريق الداخلي: لكل منهم منتج مصمم لعمله. وعلى Bishyaka Network يستطيع التاجر شراء البضاعة وفتح متجر وإدارة كل ذلك في نظام واحد.",
 	"The First Agency · Performance": "The First Agency · الأداء",
 	"From request timeouts to under 3 seconds": "من انتهاء مهلة الطلبات إلى أقل من 3 ثوانٍ",
 	"Client pages that were timing out in production, brought back to fast responses without a rewrite.":
