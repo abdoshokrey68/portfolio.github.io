@@ -104,7 +104,7 @@
 				"initializing physics engine",
 				"loading sectors · 09",
 				"mounting /projects · 29 entries",
-				"linking php · laravel · rabbitmq · redis",
+				"linking laravel · node.js · rabbitmq · redis",
 				"calibrating optics",
 			];
 			const box = $("#gateLines");
@@ -337,7 +337,7 @@
 		const el = $("#typed");
 		if (!el) return;
 		const lines = [
-			"building scalable backends with PHP, Laravel & Symfony",
+			"building scalable backends with Laravel, Node.js & Symfony",
 			"designing event-driven systems with RabbitMQ and Redis",
 			"turning timed-out pages into sub-3-second responses",
 			"shipping products used by thousands of people",
@@ -400,7 +400,7 @@
 			[["{", "t-o"]],
 			[["  \"role\"", "t-k"], [": ", "t-o"], ["\"Software Engineer\"", "t-s"], [",", "t-o"]],
 			[["  \"focus\"", "t-k"], [": ", "t-o"], ["[\"backend\", \"apis\", \"event-driven\"]", "t-s"], [",", "t-o"]],
-			[["  \"core\"", "t-k"], [": ", "t-o"], ["[\"PHP 8\", \"Laravel\", \"Symfony\"]", "t-s"], [",", "t-o"]],
+			[["  \"core\"", "t-k"], [": ", "t-o"], ["[\"PHP 8\", \"Laravel\", \"Node.js\", \"Symfony\"]", "t-s"], [",", "t-o"]],
 			[["  \"infra\"", "t-k"], [": ", "t-o"], ["[\"Docker\", \"RabbitMQ\", \"Redis\"]", "t-s"], [",", "t-o"]],
 			[["  \"experience_years\"", "t-k"], [": ", "t-o"], ["4", "t-b"], [",", "t-o"]],
 			[["  \"based_in\"", "t-k"], [": ", "t-o"], ["\"Cairo, EG\"", "t-s"], [",", "t-o"]],
@@ -476,7 +476,7 @@
 				])],
 				whoami: ["who is this", () => print([["Abdallah Shokrey — backend-focused software engineer, Cairo.", "t-c"]])],
 				stack: ["tech I use daily", () => print([
-					[["backend   ", "t-k"], ["PHP 8 · Laravel · Symfony · REST APIs", "t-s"]],
+					[["backend   ", "t-k"], ["PHP 8 · Laravel · Node.js · Symfony · REST APIs", "t-s"]],
 					[["data      ", "t-k"], ["MySQL · PostgreSQL · Redis", "t-s"]],
 					[["messaging ", "t-k"], ["RabbitMQ · queues · event-driven design", "t-s"]],
 					[["delivery  ", "t-k"], ["Docker · Git · CI", "t-s"]],

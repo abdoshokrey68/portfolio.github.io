@@ -26,7 +26,7 @@ window.AS_I18N_AR = {
 	"Abdallah": "عبدالله",
 	"Shokrey": "شكري",
 	"I design and ship scalable platforms with": "أصمم وأطلق منصات قابلة للتوسع باستخدام",
-	"PHP, Laravel & Symfony": "PHP وLaravel وSymfony",
+	"PHP, Laravel, Node.js & Symfony": "PHP وLaravel وNode.js وSymfony",
 	"— event-driven, fast, and engineered to last.": "— قائمة على الأحداث، سريعة، ومبنية لتدوم.",
 	"Run the live system": "شغّل النظام الحي",
 	"Selected work": "أعمال مختارة",
@@ -41,8 +41,8 @@ window.AS_I18N_AR = {
 	"Systems thinker.": "يفكر بالأنظمة.",
 	"Product builder.": "يبني منتجات.",
 	"Hi, I'm Abdallah Shokrey.": "أهلاً، أنا عبدالله شكري.",
-	"I'm a backend-focused Software Engineer with 4+ years of experience building and scaling web platforms with PHP, Laravel and Symfony.":
-		"مهندس برمجيات متخصص في الباك إند، بخبرة تزيد على 4 سنوات في بناء منصات الويب وتوسيعها باستخدام PHP وLaravel وSymfony.",
+	"I'm a backend-focused Software Engineer with 4+ years of experience building and scaling web platforms with PHP, Laravel, Node.js and Symfony.":
+		"مهندس برمجيات متخصص في الباك إند، بخبرة تزيد على 4 سنوات في بناء منصات الويب وتوسيعها باستخدام PHP وLaravel وNode.js وSymfony.",
 	"I work with event-driven systems using RabbitMQ and Redis, RESTful API design, MySQL/PostgreSQL query optimization and Docker-based delivery. I've shipped products in sports, real estate, e-commerce, solar energy, gold trading and CRM — and I can work across the stack with React or Vue when needed.":
 		"أعمل على الأنظمة القائمة على الأحداث باستخدام RabbitMQ وRedis، وتصميم واجهات REST، وتحسين استعلامات MySQL وPostgreSQL، والنشر عبر Docker. أطلقت منتجات في الرياضة والعقارات والتجارة الإلكترونية والطاقة الشمسية وتجارة الذهب وأنظمة CRM — وأعمل على الواجهة الأمامية بـ React أو Vue عند الحاجة.",
 	"Years in production": "سنوات في بيئة الإنتاج",
@@ -55,7 +55,7 @@ window.AS_I18N_AR = {
 	"From architecture to": "من التصميم المعماري",
 	"production.": "حتى الإنتاج.",
 	"Backend & APIs": "الباك إند والواجهات البرمجية",
-	"RESTful and GraphQL APIs designed for clarity and speed, built on Laravel and Symfony.": "واجهات REST وGraphQL مصممة للوضوح والسرعة، مبنية على Laravel وSymfony.",
+	"RESTful and GraphQL APIs designed for clarity and speed, built on Laravel, Node.js and Symfony.": "واجهات REST وGraphQL مصممة للوضوح والسرعة، مبنية على Laravel وNode.js وSymfony.",
 	"Event-driven systems": "أنظمة قائمة على الأحداث",
 	"Async workflows with RabbitMQ, Redis and queues that keep platforms responsive under load.": "مسارات عمل غير متزامنة مع RabbitMQ وRedis والطوابير، تُبقي المنصات سريعة الاستجابة تحت الضغط.",
 	"Performance engineering": "هندسة الأداء",
@@ -66,8 +66,8 @@ window.AS_I18N_AR = {
 	/* ---------- stack ---------- */
 	"The toolbox behind": "الأدوات وراء",
 	"every build.": "كل مشروع.",
-	"My core stack is PHP 8 with Laravel and Symfony, backed by MySQL and PostgreSQL, RabbitMQ and Redis, and delivered with Docker and CI/CD.":
-		"أعتمد أساساً على PHP 8 مع Laravel وSymfony، مدعومة بـ MySQL وPostgreSQL وRabbitMQ وRedis، ومنشورة عبر Docker وCI/CD.",
+	"My core stack is Laravel (PHP 8) and Node.js, with Symfony, backed by MySQL and PostgreSQL, RabbitMQ and Redis, and delivered with Docker and CI/CD.":
+		"أعتمد أساساً على Laravel (PHP 8) وNode.js، مع Symfony، مدعومة بـ MySQL وPostgreSQL وRabbitMQ وRedis، ومنشورة عبر Docker وCI/CD.",
 	"Backend": "الباك إند",
 	"Architecture": "المعمارية",
 	"Event-Driven": "قائم على الأحداث",
@@ -137,8 +137,8 @@ window.AS_I18N_AR = {
 	"Improved internal development workflows to reduce delivery time and operational mistakes.": "حسّنت مسارات التطوير الداخلية لتقليل وقت التسليم والأخطاء التشغيلية.",
 	"Back-End Developer": "مطور باك إند",
 	"Sports-tech platform connecting athletes, clubs and fans.": "منصة تقنية رياضية تربط الرياضيين بالأندية والجماهير.",
-	"Built and optimized the backend of a sports platform with ~15,000 users, covering bookings, events and athlete engagement.":
-		"بنيت وحسّنت الباك إند لمنصة رياضية بها نحو 15,000 مستخدم، تشمل الحجوزات والفعاليات وتفاعل الرياضيين.",
+	"Built and optimized the backend of a sports platform with ~50,000 users, covering bookings, events and athlete engagement.":
+		"بنيت وحسّنت الباك إند لمنصة رياضية بها نحو 50,000 مستخدم، تشمل الحجوزات والفعاليات وتفاعل الرياضيين.",
 	"Delivered performance-driven features and improved application performance ahead of the production launch — recognized with a Certificate of Appreciation.":
 		"قدّمت مزايا تركز على الأداء وحسّنت أداء التطبيق قبل الإطلاق الرسمي — وحصلت على شهادة تقدير.",
 	"Web applications for internal process automation and client platforms.": "تطبيقات ويب لأتمتة العمليات الداخلية ومنصات العملاء.",
@@ -240,8 +240,8 @@ window.AS_I18N_AR = {
 	"Optimized the application's performance ahead of the production launch.": "حسّنت أداء التطبيق قبل الإطلاق الرسمي.",
 	"Delivered the performance-driven features the launch depended on.": "سلّمت مزايا الأداء التي اعتمد عليها الإطلاق.",
 	"Result": "النتيجة",
-	"The platform went live and serves around 15,000 users. My work ahead of launch was recognized with a Certificate of Appreciation.":
-		"انطلقت المنصة وتخدم نحو 15,000 مستخدم، وحصلت على شهادة تقدير عن عملي قبل الإطلاق.",
+	"The platform went live and serves around 50,000 users. My work ahead of launch was recognized with a Certificate of Appreciation.":
+		"انطلقت المنصة وتخدم نحو 50,000 مستخدم، وحصلت على شهادة تقدير عن عملي قبل الإطلاق.",
 	"Bishyaka · Product ecosystem": "Bishyaka · منظومة منتجات",
 	"One brand, three connected products": "علامة واحدة، وثلاثة منتجات مترابطة",
 	"A fashion storefront on web and mobile, plus the internal CRM and operations portal the team runs it with.":
@@ -368,7 +368,7 @@ window.AS_I18N_AR = {
 	"Public repository": "مستودع عام",
 
 	/* ---------- typed hero line ---------- */
-	"building scalable backends with PHP, Laravel & Symfony": "أبني باك إند قابلاً للتوسع بـ PHP وLaravel وSymfony",
+	"building scalable backends with Laravel, Node.js & Symfony": "أبني باك إند قابلاً للتوسع بـ Laravel وNode.js وSymfony",
 	"designing event-driven systems with RabbitMQ and Redis": "أصمم أنظمة قائمة على الأحداث بـ RabbitMQ وRedis",
 	"turning timed-out pages into sub-3-second responses": "أحوّل الصفحات المتوقفة لاستجابة أقل من 3 ثوانٍ",
 	"shipping products used by thousands of people": "أطلق منتجات يستخدمها الآلاف",
